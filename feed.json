@@ -1,0 +1,1504 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Claude Boost Feed",
+  "home_page_url": "https://github.com/OWNER/claude-boost-feed",
+  "description": "Free, open tools that improve Claude's connectivity, memory and reasoning. Updated weekly.",
+  "items": [
+    {
+      "id": "https://github.com/punkpeye/awesome-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers",
+      "title": "punkpeye/awesome-mcp-servers (Connectivity (MCP))",
+      "content_text": "Large curated list of MCP servers by category.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T03:59:54Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 98946,
+        "license": "MIT",
+        "language": "",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/modelcontextprotocol/servers",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "title": "modelcontextprotocol/servers (Connectivity (MCP))",
+      "content_text": "Official reference MCP servers: filesystem, git, fetch, memory, time and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T06:32:44Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 92650,
+        "license": "NOASSERTION",
+        "language": "TypeScript",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/modelcontextprotocol/registry",
+      "url": "https://github.com/modelcontextprotocol/registry",
+      "title": "modelcontextprotocol/registry (Connectivity (MCP))",
+      "content_text": "Official community registry of published MCP servers.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-06T16:39:57Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 7545,
+        "license": "NOASSERTION",
+        "language": "Go",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/google-gemini/gemini-cli",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "title": "google-gemini/gemini-cli (Connectivity (MCP))",
+      "content_text": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T01:39:05Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 109772,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/D4Vinci/Scrapling",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "title": "D4Vinci/Scrapling (Connectivity (MCP))",
+      "content_text": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T12:34:31Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 108525,
+        "license": "BSD-3-Clause",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "title": "koala73/worldmonitor (Connectivity (MCP))",
+      "content_text": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:36:09Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 91672,
+        "license": "AGPL-3.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "title": "ruvnet/ruflo (Connectivity (MCP))",
+      "content_text": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:07:57Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 83284,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "title": "upstash/context7 (Connectivity (MCP))",
+      "content_text": "Context7 Platform -- Up-to-date docs for AI agents",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:22:04Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 66108,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/sansan0/TrendRadar",
+      "url": "https://github.com/sansan0/TrendRadar",
+      "title": "sansan0/TrendRadar (Connectivity (MCP))",
+      "content_text": "⭐AI-driven public opinion & trend monitor with multi-platform aggregation, RSS, web search, MCP & smart alerts.🎯 告别信息过载，你的 AI     舆情监控助手与热点筛选工具！聚合多平台热点 + RSS 订阅 + 定时联网搜索，支持关键词与 AI 智能筛选。AI 翻译 + AI 分析简报直推手机，支持接入 MCP     架构，赋能 AI 自然语言对话分析、实时检索、情感洞察与趋势预测。支持 Docker，数据本地/云端自持。集成微信/飞书/钉钉/Telegram/邮件/ntfy/Bark/Slack     等渠道智能推送。",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-06T11:07:19Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 64210,
+        "license": "GPL-3.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "title": "ChromeDevTools/chrome-devtools-mcp (Connectivity (MCP))",
+      "content_text": "Chrome DevTools for coding agents",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:10:55Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 62115,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/HKUDS/nanobot",
+      "url": "https://github.com/HKUDS/nanobot",
+      "title": "HKUDS/nanobot (Connectivity (MCP))",
+      "content_text": "Your lightweight open-source personal agent.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:41:58Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 50631,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/DeusData/codebase-memory-mcp",
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "title": "DeusData/codebase-memory-mcp (Connectivity (MCP))",
+      "content_text": "Local code intelligence for developers and AI agents. Connect code, docs and infrastructure in a persistent graph, with CBM Lens, MCP tools, agent integrations and change-aware test selection.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T00:34:01Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 49807,
+        "license": "MIT",
+        "language": "C",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/reactive-resume/reactive-resume",
+      "url": "https://github.com/reactive-resume/reactive-resume",
+      "title": "reactive-resume/reactive-resume (Connectivity (MCP))",
+      "content_text": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try it out today!",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T21:09:41Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 46475,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "title": "ahujasid/mcp-for-blender (Connectivity (MCP))",
+      "content_text": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T05:45:54Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 37896,
+        "license": "GPL-3.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "url": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "title": "DayuanJiang/next-ai-draw-io (Connectivity (MCP))",
+      "content_text": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T06:52:47Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 37449,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/github/github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server",
+      "title": "github/github-mcp-server (Connectivity (MCP))",
+      "content_text": "GitHub's official MCP Server",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T14:07:52Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 35078,
+        "license": "MIT",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/assafelovic/gpt-researcher",
+      "url": "https://github.com/assafelovic/gpt-researcher",
+      "title": "assafelovic/gpt-researcher (Connectivity (MCP))",
+      "content_text": "An autonomous agent that conducts deep research on any data using any LLM providers",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-28T18:34:39Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 31104,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/PrefectHQ/fastmcp",
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "title": "PrefectHQ/fastmcp (Connectivity (MCP))",
+      "content_text": "🚀 The fast, Pythonic way to build MCP servers and clients.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:43:06Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 28903,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/xerj-org/xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "title": "xerj-org/xerj (Connectivity (MCP))",
+      "content_text": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:31:43Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 26117,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/jub0t/Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "title": "jub0t/Concat (Connectivity (MCP))",
+      "content_text": "The open-source CapCut alternative.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:02:54Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 25357,
+        "license": "AGPL-3.0",
+        "language": "Rust",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+      "url": "https://github.com/Evil0ctal/Douyin_TikTok_Download_API",
+      "title": "Evil0ctal/Douyin_TikTok_Download_API (Connectivity (MCP))",
+      "content_text": "🚀 自托管的抖音、TikTok 数据采集与无水印视频下载 API，支持 AI agent 通过 MCP 调用与离线语音转文字，Docker 一键部署。| Self-hosted TikTok & Douyin scraper and no-watermark video downloader — async REST API, MCP server for AI agents, CLI and web console, plus offline speech-to-text for downloaded videos. Self-healing identity pool, PostgreSQL archive, one docker compose up.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-06T07:26:04Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 21812,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/eclipse-theia/theia",
+      "url": "https://github.com/eclipse-theia/theia",
+      "title": "eclipse-theia/theia (Connectivity (MCP))",
+      "content_text": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutral AI harness platform, and powers the AI-native Theia IDE.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:59:52Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 21811,
+        "license": "EPL-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/rocketride-org/rocketride-server",
+      "url": "https://github.com/rocketride-org/rocketride-server",
+      "title": "rocketride-org/rocketride-server (Connectivity (MCP))",
+      "content_text": "RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++. Build, test and publish durable agents that scale in production.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:07:59Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 19902,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/microsoft/mcp-for-beginners",
+      "url": "https://github.com/microsoft/mcp-for-beginners",
+      "title": "microsoft/mcp-for-beginners (Connectivity (MCP))",
+      "content_text": "This open-source curriculum introduces the fundamentals of Model Context Protocol (MCP) through real-world, cross-language examples in .NET, Java, TypeScript, JavaScript, Rust and Python. Designed for developers, it focuses on practical techniques for building modular, scalable, and secure AI workflows from session setup to service orchestration.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T12:06:03Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 17822,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/CoplayDev/unity-mcp",
+      "url": "https://github.com/CoplayDev/unity-mcp",
+      "title": "CoplayDev/unity-mcp (Connectivity (MCP))",
+      "content_text": "Unity MCP acts as a bridge between AI assistants and your Unity Editor. Give your LLM tools to manage assets, control scenes, edit scripts, and automate tasks within Unity.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-17T15:17:43Z",
+      "tags": [
+        "Connectivity (MCP)"
+      ],
+      "_meta": {
+        "stars": 16526,
+        "license": "MIT",
+        "language": "C#",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Gentleman-Programming/gentle-ai",
+      "url": "https://github.com/Gentleman-Programming/gentle-ai",
+      "title": "Gentleman-Programming/gentle-ai (Memory & Knowledge)",
+      "content_text": "Gentle-AI configures the AI coding agents you already use: Claude Code, Cursor, OpenCode, Codex, Pi, and more. Choose persistent memory, Organic-Driven Development, curated skills, MCP servers, personas, and optional bounded review. Open source, no agent lock-in.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T00:26:23Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 9861,
+        "license": "MIT",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Gentleman-Programming/engram",
+      "url": "https://github.com/Gentleman-Programming/engram",
+      "title": "Gentleman-Programming/engram (Memory & Knowledge)",
+      "content_text": "Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite + FTS5, MCP server, HTTP API, CLI, and TUI.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-24T07:41:10Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 8465,
+        "license": "MIT",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/moltis-org/moltis",
+      "url": "https://github.com/moltis-org/moltis",
+      "title": "moltis-org/moltis (Memory & Knowledge)",
+      "content_text": "A secure persistent personal agent server in Rust. One binary, sandboxed execution, multi-provider LLMs, voice, memory, Telegram, WhatsApp, Discord, Teams, and MCP tools. Secure by design, runs on your hardware.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T05:27:22Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 2998,
+        "license": "MIT",
+        "language": "Rust",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/duty1g/x64dbg-mcp-server",
+      "url": "https://github.com/duty1g/x64dbg-mcp-server",
+      "title": "duty1g/x64dbg-mcp-server (Memory & Knowledge)",
+      "content_text": "x64dbg-MCP Server is a native MCP (Model Context Protocol) plugin for x64dbg that exposes the debugger's full functionality over HTTP. Connect any MCP-compatible AI assistant and control x64dbg programmatically: set breakpoints, step through code, read memory, dump registers, and more.  Built with Zig — zero dependencies, single-binary output, cros",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-25T07:41:00Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 2962,
+        "license": "MIT",
+        "language": "Zig",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/KevRojo/Dulus",
+      "url": "https://github.com/KevRojo/Dulus",
+      "title": "KevRojo/Dulus (Memory & Knowledge)",
+      "content_text": "Dulus AI — More autonomy. Less AI spend. An agentic AI built to save you money, with persistent memory, multi-agent Round Tables, and cache-optimized inference. Available across Desktop GUI, Web, CLI, and Telegram. Access a catalog of 2,000+ MCP servers and 100K+ skills, connect 100+ providers through LiteLLM, or run Dulus hosted models: ~40. Work",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T18:47:05Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 2392,
+        "license": "GPL-3.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Dataojitori/nocturne_memory",
+      "url": "https://github.com/Dataojitori/nocturne_memory",
+      "title": "Dataojitori/nocturne_memory (Memory & Knowledge)",
+      "content_text": "A lightweight, rollbackable, and visual Long-Term Memory Server for MCP Agents. Say goodbye to Vector RAG and amnesia. Empower your AI with persistent, graph-like structured memory across any model, session, or tool. Drop-in replacement for OpenClaw.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-03T20:01:16Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 1446,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Mibayy/token-savior",
+      "url": "https://github.com/Mibayy/token-savior",
+      "title": "Mibayy/token-savior (Memory & Knowledge)",
+      "content_text": "MCP server that gets Claude to 97.9% (188/192) on a real coding benchmark at -80% active tokens and -83% wall time, vs 78.3% plain. Structural code navigation + persistent memory engine. Works with every MCP client.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-02T00:07:30Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 1236,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "title": "Zaneris/passenger (Memory & Knowledge)",
+      "content_text": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:41:19Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 1069,
+        "license": "MIT",
+        "language": "C#",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/orneryd/NornicDB",
+      "url": "https://github.com/orneryd/NornicDB",
+      "title": "orneryd/NornicDB (Memory & Knowledge)",
+      "content_text": "Nornicdb is a distributed low-latency, Graph+Vector, Temporal MVCC with all sub-ms HNSW search, graph traversal, and writes. Using Neo4j Bolt/Cypher and qdrant's gRPC means you can switch with no changes while adding intelligent features like schemas, managed embeddings, reranking+llm, GPU accel, Auto-TLP, Policy-based Memory Decay, and MCP server.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:20:38Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 937,
+        "license": "MIT",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/awizemann/scarf",
+      "url": "https://github.com/awizemann/scarf",
+      "title": "awizemann/scarf (Memory & Knowledge)",
+      "content_text": "Native macOS and iOS App for the Hermes AI agent — multi-window, multi-server (local + remote over SSH). Chat, dashboard, sessions, memory, cron, MCP, and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T09:28:02Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 936,
+        "license": "MIT",
+        "language": "Swift",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/riponcm/projectmem",
+      "url": "https://github.com/riponcm/projectmem",
+      "title": "riponcm/projectmem (Memory & Knowledge)",
+      "content_text": "Open-source persistent memory for AI coding agents. This Coding agents memory will records issues, attempts, fixes and decisions, then warns your agent before it repeats an approach that already failed. Native MCP server for Claude Code, Cursor, Antigravity and Codex. 100% local",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-28T08:12:13Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 891,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/okf-memory/okf-agent-memory",
+      "url": "https://github.com/okf-memory/okf-agent-memory",
+      "title": "okf-memory/okf-agent-memory (Memory & Knowledge)",
+      "content_text": "Git-native persistent memory for AI coding agents. Implements Google OKF v0.3 with sub-300µs in-memory BM25 search, embedded MCP server, and progressive disclosure. Slashes token bloat by 80% with zero external databases or dependencies. Built in pure Go.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-29T09:09:08Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 887,
+        "license": "MIT",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/HelpCode-ai/anythingmcp",
+      "url": "https://github.com/HelpCode-ai/anythingmcp",
+      "title": "HelpCode-ai/anythingmcp (Memory & Knowledge)",
+      "content_text": "Enterprise Agent Harness & MCP Gateway: connect APIs, databases, file servers and 600+ connectors (SAP, Odoo, Etsy…) to Claude, ChatGPT, Microsoft Copilot and your agents. Memory, skills, knowledge graph, SSO/RBAC, audit log and governance built in. Your AI company brain.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:31:39Z",
+      "tags": [
+        "Memory & Knowledge"
+      ],
+      "_meta": {
+        "stars": 855,
+        "license": "AGPL-3.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/anthropics/claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "title": "anthropics/claude-cookbooks (Reasoning & Prompting)",
+      "content_text": "Official recipes: tool use, RAG, extended thinking, sub-agents.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-20T22:16:45Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 55841,
+        "license": "MIT",
+        "language": "Jupyter Notebook",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "title": "anthropics/prompt-eng-interactive-tutorial (Reasoning & Prompting)",
+      "content_text": "Free interactive prompt-engineering course.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-08-28T05:31:39Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 40331,
+        "license": "",
+        "language": "Jupyter Notebook",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/LibreChat-AI/LibreChat",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "title": "LibreChat-AI/LibreChat (Reasoning & Prompting)",
+      "content_text": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:08:42Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 47983,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/ToolJet/ToolJet",
+      "url": "https://github.com/ToolJet/ToolJet",
+      "title": "ToolJet/ToolJet (Reasoning & Prompting)",
+      "content_text": "Open-source foundation of ToolJet AI - the enterprise app generation platform for internal tools, dashboards, business applications, workflows and AI agents. Build visually, from a prompt, or from Claude Code, Codex and Cursor over MCP 🚀",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:12:08Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 41378,
+        "license": "AGPL-3.0",
+        "language": "HTML",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/davila7/claude-code-templates",
+      "url": "https://github.com/davila7/claude-code-templates",
+      "title": "davila7/claude-code-templates (Reasoning & Prompting)",
+      "content_text": "Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCPs, settings and mods",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T03:56:14Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 34904,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/jackwener/OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "title": "jackwener/OpenCLI (Reasoning & Prompting)",
+      "content_text": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T06:47:40Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 32650,
+        "license": "Apache-2.0",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "title": "NVIDIA/SkillSpector (Reasoning & Prompting)",
+      "content_text": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-04T10:21:36Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 29188,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/czlonkowski/n8n-mcp",
+      "url": "https://github.com/czlonkowski/n8n-mcp",
+      "title": "czlonkowski/n8n-mcp (Reasoning & Prompting)",
+      "content_text": "MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T09:40:34Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 23359,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "title": "google-labs-code/stitch-skills (Reasoning & Prompting)",
+      "content_text": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T19:46:03Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 17349,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/zilliztech/claude-context",
+      "url": "https://github.com/zilliztech/claude-context",
+      "title": "zilliztech/claude-context (Reasoning & Prompting)",
+      "content_text": "Code search MCP for Claude Code. Make entire codebase the context for any coding agent.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-24T09:49:54Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 12764,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "title": "Ryze-AI-Adgent/open-seo-mcp-claude-skills (Reasoning & Prompting)",
+      "content_text": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-03T00:16:30Z",
+      "tags": [
+        "Reasoning & Prompting"
+      ],
+      "_meta": {
+        "stars": 11760,
+        "license": "MIT",
+        "language": "Shell",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "title": "anthropics/claude-code (Agents & Workflows)",
+      "content_text": "Claude Code itself: changelog, plugins and examples.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:19:13Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 158507,
+        "license": "",
+        "language": "TypeScript",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/hesreallyhim/awesome-claude-code",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "title": "hesreallyhim/awesome-claude-code (Agents & Workflows)",
+      "content_text": "Curated slash commands, CLAUDE.md files, hooks and workflows.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:06:30Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 59652,
+        "license": "NOASSERTION",
+        "language": "Python",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/wshobson/agents",
+      "url": "https://github.com/wshobson/agents",
+      "title": "wshobson/agents (Agents & Workflows)",
+      "content_text": "Large library of Claude Code subagent definitions.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:59:10Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 43350,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+      "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+      "title": "VoltAgent/awesome-claude-code-subagents (Agents & Workflows)",
+      "content_text": "Curated, categorized Claude Code subagents.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-02T06:50:02Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 27013,
+        "license": "MIT",
+        "language": "Shell",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "title": "morluto/rea (Agents & Workflows)",
+      "content_text": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:08:41Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 493428,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "title": "affaan-m/ECC (Agents & Workflows)",
+      "content_text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T20:54:38Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 319270,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "title": "DietrichGebert/ponytail (Agents & Workflows)",
+      "content_text": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-22T02:31:58Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 207111,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "title": "stablyai/orca (Agents & Workflows)",
+      "content_text": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:08:23Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 166004,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "title": "nextlevelbuilder/ui-ux-pro-max-skill (Agents & Workflows)",
+      "content_text": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T13:04:42Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 161067,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/farion1231/cc-switch",
+      "url": "https://github.com/farion1231/cc-switch",
+      "title": "farion1231/cc-switch (Agents & Workflows)",
+      "content_text": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T15:38:03Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 159913,
+        "license": "MIT",
+        "language": "Rust",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "title": "Graphify-Labs/graphify (Agents & Workflows)",
+      "content_text": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T23:15:23Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 158496,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/garrytan/gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "title": "garrytan/gstack (Agents & Workflows)",
+      "content_text": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:07:36Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 142908,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "title": "Leonxlnx/taste-skill (Agents & Workflows)",
+      "content_text": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-04T13:41:16Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 127083,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "title": "JuliusBrussee/caveman (Agents & Workflows)",
+      "content_text": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T11:03:34Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 125590,
+        "license": "Apache-2.0",
+        "language": "Go",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "title": "addyosmani/agent-skills (Agents & Workflows)",
+      "content_text": "Production-grade engineering skills for AI coding agents.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-03T05:46:19Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 123509,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/thedotmack/claude-mem",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "title": "thedotmack/claude-mem (Agents & Workflows)",
+      "content_text": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:57:23Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 122226,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "title": "paperclipai/paperclip (Agents & Workflows)",
+      "content_text": "The open-source app everyone uses to manage agents at work",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:07:37Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 120439,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "title": "Panniantong/Agent-Reach (Agents & Workflows)",
+      "content_text": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-04T13:06:06Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 118665,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/parcadei/Continuous-Claude-v3",
+      "url": "https://github.com/parcadei/Continuous-Claude-v3",
+      "title": "parcadei/Continuous-Claude-v3 (Agents & Workflows)",
+      "content_text": "Context management for Claude Code. Hooks maintain state via ledgers and handoffs. MCP execution without context pollution. Agent orchestration with isolated context windows.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-16T11:51:13Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 3958,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/nWave-ai/nWave",
+      "url": "https://github.com/nWave-ai/nWave",
+      "title": "nWave-ai/nWave (Agents & Workflows)",
+      "content_text": "AI agents that guide you from idea to working code, with you in control at every step.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-19T06:31:28Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 639,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/justxor/claude-code-pro-course",
+      "url": "https://github.com/justxor/claude-code-pro-course",
+      "title": "justxor/claude-code-pro-course (Agents & Workflows)",
+      "content_text": "Claude Code PRO — полный курс и гайд на русском: CLAUDE.md, settings, skills, subagents, hooks, MCP, плагины, CI. 8 лабораторных, библиотека промптов и готовый starter-kit. Здесь бесплатные курсы  по chatgpt -",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-10-01T12:10:20Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 361,
+        "license": "MIT",
+        "language": "Shell",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/tonone-ai/tonone",
+      "url": "https://github.com/tonone-ai/tonone",
+      "title": "tonone-ai/tonone (Agents & Workflows)",
+      "content_text": "140 Claude Code specialist agents. Tell the lead what you're building, it proposes S/M/L scope with cost before running. MIT.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T13:53:48Z",
+      "tags": [
+        "Agents & Workflows"
+      ],
+      "_meta": {
+        "stars": 86,
+        "license": "MIT",
+        "language": "Go Template",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "title": "anthropics/skills (Skills & Prompts)",
+      "content_text": "Anthropic's public Agent Skills examples you can drop into Claude.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-04T17:29:03Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 205815,
+        "license": "",
+        "language": "Python",
+        "pinned": true
+      }
+    },
+    {
+      "id": "https://github.com/tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "title": "tt-a1i/archify (Skills & Prompts)",
+      "content_text": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:59:35Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 106213,
+        "license": "Apache-2.0",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "title": "heygen-com/hyperframes (Skills & Prompts)",
+      "content_text": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T17:07:32Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 97451,
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/Egonex-AI/Understand-Anything",
+      "url": "https://github.com/Egonex-AI/Understand-Anything",
+      "title": "Egonex-AI/Understand-Anything (Skills & Prompts)",
+      "content_text": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about. Works with Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T08:00:12Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 95895,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/career-ops-hq/career-ops",
+      "url": "https://github.com/career-ops-hq/career-ops",
+      "title": "career-ops-hq/career-ops (Skills & Prompts)",
+      "content_text": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It helps you fill in each application; you press Submit. Runs locally in Codex, OpenCode and other AI CLIs, or as a Claude Code plugin.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T14:33:04Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 87363,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "title": "cathrynlavery/diagram-design (Skills & Prompts)",
+      "content_text": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T11:13:19Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 80726,
+        "license": "MIT",
+        "language": "HTML",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/blader/humanizer",
+      "url": "https://github.com/blader/humanizer",
+      "title": "blader/humanizer (Skills & Prompts)",
+      "content_text": "Agent skill that removes signs of AI-generated writing from text",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-19T18:53:14Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 78327,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/ayghri/i-have-adhd",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "title": "ayghri/i-have-adhd (Skills & Prompts)",
+      "content_text": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T03:05:57Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 65487,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "title": "coreyhaines31/marketingskills (Skills & Prompts)",
+      "content_text": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-06T21:58:19Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 65176,
+        "license": "MIT",
+        "language": "JavaScript",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "title": "K-Dense-AI/scientific-agent-skills (Skills & Prompts)",
+      "content_text": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with Cursor, Claude Code, Codex, Pi, Antigravity, and the open Agent Skills standard.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T09:22:48Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 59966,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/obsidianmd/obsidian-skills",
+      "url": "https://github.com/obsidianmd/obsidian-skills",
+      "title": "obsidianmd/obsidian-skills (Skills & Prompts)",
+      "content_text": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-11-26T17:50:16Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 57341,
+        "license": "MIT",
+        "language": "Shell",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "title": "sickn33/agentic-awesome-skills (Skills & Prompts)",
+      "content_text": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T16:51:02Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 51128,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/alchaincyf/nuwa-skill",
+      "url": "https://github.com/alchaincyf/nuwa-skill",
+      "title": "alchaincyf/nuwa-skill (Skills & Prompts)",
+      "content_text": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T03:56:39Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 40014,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/VoltAgent/awesome-agent-skills",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "title": "VoltAgent/awesome-agent-skills (Skills & Prompts)",
+      "content_text": "A curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T15:21:13Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 37915,
+        "license": "MIT",
+        "language": "",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "title": "elementalsouls/Claude-BugHunter (Skills & Prompts)",
+      "content_text": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T06:50:44Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 36648,
+        "license": "MIT",
+        "language": "Python",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "title": "alchaincyf/huashu-design (Skills & Prompts)",
+      "content_text": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-08T03:59:05Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 31917,
+        "license": "MIT",
+        "language": "HTML",
+        "pinned": false
+      }
+    },
+    {
+      "id": "https://github.com/nanocoai/nanoclaw",
+      "url": "https://github.com/nanocoai/nanoclaw",
+      "title": "nanocoai/nanoclaw (Skills & Prompts)",
+      "content_text": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness you choose (Claude Code, Codex, Cursor, OpenCode). Talk to it from Slack, WhatsApp, Telegram, Discord and more.",
+      "date_published": "2026-12-08T00:00:00Z",
+      "date_modified": "2026-12-07T12:28:54Z",
+      "tags": [
+        "Skills & Prompts"
+      ],
+      "_meta": {
+        "stars": 31234,
+        "license": "MIT",
+        "language": "TypeScript",
+        "pinned": false
+      }
+    }
+  ]
+}

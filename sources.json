@@ -1,0 +1,32 @@
+{
+  "_comment": "Edit this file to steer the weekly feed. 'pinned' repos always appear (if they still exist). 'searches' are GitHub search queries run each week.",
+  "pinned": [
+    { "repo": "modelcontextprotocol/servers", "category": "Connectivity (MCP)", "why": "Official reference MCP servers: filesystem, git, fetch, memory, time and more." },
+    { "repo": "modelcontextprotocol/registry", "category": "Connectivity (MCP)", "why": "Official community registry of published MCP servers." },
+    { "repo": "punkpeye/awesome-mcp-servers", "category": "Connectivity (MCP)", "why": "Large curated list of MCP servers by category." },
+    { "repo": "anthropics/skills", "category": "Skills & Prompts", "why": "Anthropic's public Agent Skills examples you can drop into Claude." },
+    { "repo": "anthropics/claude-code", "category": "Agents & Workflows", "why": "Claude Code itself: changelog, plugins and examples." },
+    { "repo": "anthropics/claude-cookbooks", "category": "Reasoning & Prompting", "why": "Official recipes: tool use, RAG, extended thinking, sub-agents." },
+    { "repo": "anthropics/prompt-eng-interactive-tutorial", "category": "Reasoning & Prompting", "why": "Free interactive prompt-engineering course." },
+    { "repo": "hesreallyhim/awesome-claude-code", "category": "Agents & Workflows", "why": "Curated slash commands, CLAUDE.md files, hooks and workflows." },
+    { "repo": "wshobson/agents", "category": "Agents & Workflows", "why": "Large library of Claude Code subagent definitions." },
+    { "repo": "VoltAgent/awesome-claude-code-subagents", "category": "Agents & Workflows", "why": "Curated, categorized Claude Code subagents." }
+  ],
+  "searches": [
+    { "q": "topic:mcp-server", "category": "Connectivity (MCP)" },
+    { "q": "topic:model-context-protocol", "category": "Connectivity (MCP)" },
+    { "q": "topic:claude-code", "category": "Agents & Workflows" },
+    { "q": "topic:claude-code-subagents", "category": "Agents & Workflows" },
+    { "q": "topic:claude-skills", "category": "Skills & Prompts" },
+    { "q": "topic:agent-skills claude", "category": "Skills & Prompts" },
+    { "q": "mcp memory server in:name,description", "category": "Memory & Knowledge" },
+    { "q": "claude reasoning OR \"sequential thinking\" mcp in:name,description", "category": "Reasoning & Prompting" }
+  ],
+  "rules": {
+    "min_stars": 50,
+    "pushed_within_days": 90,
+    "per_search": 15,
+    "max_per_category": 25,
+    "require_open_license": true
+  }
+}
