@@ -24,7 +24,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
-FEED_URL = os.environ.get("FEED_HOME", "https://github.com/OWNER/claude-boost-feed")
+FEED_URL = os.environ.get("FEED_HOME", "https://github.com/Aush10/claude-boost-feed")
 OPEN_LICENSES = {
     "mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "mpl-2.0",
     "gpl-2.0", "gpl-3.0", "lgpl-2.1", "lgpl-3.0", "agpl-3.0", "unlicense",
