@@ -83,7 +83,7 @@
         "Connectivity (MCP)"
       ],
       "_meta": {
-        "stars": 108525,
+        "stars": 108526,
         "license": "BSD-3-Clause",
         "language": "Python",
         "pinned": false
@@ -117,7 +117,7 @@
         "Connectivity (MCP)"
       ],
       "_meta": {
-        "stars": 83284,
+        "stars": 83286,
         "license": "MIT",
         "language": "TypeScript",
         "pinned": false
@@ -168,7 +168,7 @@
         "Connectivity (MCP)"
       ],
       "_meta": {
-        "stars": 62115,
+        "stars": 62116,
         "license": "Apache-2.0",
         "language": "TypeScript",
         "pinned": false
@@ -440,7 +440,7 @@
         "Memory & Knowledge"
       ],
       "_meta": {
-        "stars": 9861,
+        "stars": 9860,
         "license": "MIT",
         "language": "Go",
         "pinned": false
@@ -746,7 +746,7 @@
         "Reasoning & Prompting"
       ],
       "_meta": {
-        "stars": 32650,
+        "stars": 32651,
         "license": "Apache-2.0",
         "language": "JavaScript",
         "pinned": false
@@ -916,7 +916,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 493428,
+        "stars": 493429,
         "license": "MIT",
         "language": "TypeScript",
         "pinned": false
@@ -933,7 +933,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 319270,
+        "stars": 319272,
         "license": "MIT",
         "language": "JavaScript",
         "pinned": false
@@ -950,7 +950,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 207111,
+        "stars": 207112,
         "license": "MIT",
         "language": "JavaScript",
         "pinned": false
@@ -962,12 +962,12 @@
       "title": "stablyai/orca (Agents & Workflows)",
       "content_text": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
       "date_published": "2026-12-08T00:00:00Z",
-      "date_modified": "2026-12-08T17:08:23Z",
+      "date_modified": "2026-12-08T17:09:32Z",
       "tags": [
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 166004,
+        "stars": 166009,
         "license": "MIT",
         "language": "TypeScript",
         "pinned": false
@@ -1030,7 +1030,7 @@
       "title": "garrytan/gstack (Agents & Workflows)",
       "content_text": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
       "date_published": "2026-12-08T00:00:00Z",
-      "date_modified": "2026-12-08T17:07:36Z",
+      "date_modified": "2026-12-08T17:10:13Z",
       "tags": [
         "Agents & Workflows"
       ],
@@ -1052,7 +1052,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 127083,
+        "stars": 127082,
         "license": "MIT",
         "language": "JavaScript",
         "pinned": false
@@ -1086,7 +1086,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 123509,
+        "stars": 123511,
         "license": "MIT",
         "language": "JavaScript",
         "pinned": false
@@ -1115,7 +1115,7 @@
       "title": "paperclipai/paperclip (Agents & Workflows)",
       "content_text": "The open-source app everyone uses to manage agents at work",
       "date_published": "2026-12-08T00:00:00Z",
-      "date_modified": "2026-12-08T17:07:37Z",
+      "date_modified": "2026-12-08T17:09:58Z",
       "tags": [
         "Agents & Workflows"
       ],
@@ -1137,7 +1137,7 @@
         "Agents & Workflows"
       ],
       "_meta": {
-        "stars": 118665,
+        "stars": 118666,
         "license": "MIT",
         "language": "Python",
         "pinned": false
@@ -1222,7 +1222,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 205815,
+        "stars": 205816,
         "license": "",
         "language": "Python",
         "pinned": true
@@ -1239,7 +1239,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 106213,
+        "stars": 106214,
         "license": "Apache-2.0",
         "language": "JavaScript",
         "pinned": false
@@ -1251,7 +1251,7 @@
       "title": "heygen-com/hyperframes (Skills & Prompts)",
       "content_text": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
       "date_published": "2026-12-08T00:00:00Z",
-      "date_modified": "2026-12-08T17:07:32Z",
+      "date_modified": "2026-12-08T17:11:04Z",
       "tags": [
         "Skills & Prompts"
       ],
@@ -1324,7 +1324,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 78327,
+        "stars": 78328,
         "license": "MIT",
         "language": "Python",
         "pinned": false
@@ -1341,7 +1341,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 65487,
+        "stars": 65488,
         "license": "MIT",
         "language": "Python",
         "pinned": false
@@ -1392,7 +1392,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 57341,
+        "stars": 57342,
         "license": "MIT",
         "language": "Shell",
         "pinned": false
@@ -1404,7 +1404,7 @@
       "title": "sickn33/agentic-awesome-skills (Skills & Prompts)",
       "content_text": "3,000+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
       "date_published": "2026-12-08T00:00:00Z",
-      "date_modified": "2026-12-08T16:51:02Z",
+      "date_modified": "2026-12-08T17:10:42Z",
       "tags": [
         "Skills & Prompts"
       ],
@@ -1460,7 +1460,7 @@
         "Skills & Prompts"
       ],
       "_meta": {
-        "stars": 36648,
+        "stars": 36649,
         "license": "MIT",
         "language": "Python",
         "pinned": false
