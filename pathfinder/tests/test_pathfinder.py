@@ -1,0 +1,184 @@
+import os
+import sqlite3
+import time
+from pathlib import Path
+
+import pytest
+
+from native_index_pathfinder import query, scanner, walker
+from native_index_pathfinder.config import ScanConfig
+from native_index_pathfinder.manifest import DONE, MERGED, Manifest
+
+
+def make_tree(root: Path) -> int:
+    """Build a small fake drive. Returns the number of real entries (excluding the root)."""
+    files = {
+        "loose.txt": b"x",
+        "Users/alice/Documents/report.pdf": b"a" * 1000,
+        "Users/alice/Downloads/setup.exe": b"b" * 5000,
+        "Users/bob/notes.md": b"c" * 10,
+        "Projects/app/main.py": b"print()",
+        "Projects/app/node_modules/lib/index.js": b"d" * 300,
+        "Old/archive/2019.zip": b"e" * 4000,
+    }
+    for rel, data in files.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    old = time.time() - 3 * 365 * 86400
+    for p in [root / "Old/archive/2019.zip", root / "Old/archive", root / "Old"]:
+        os.utime(p, (old, old))
+    # A loop like Windows' "Application Data" junction: must be recorded, never followed.
+    os.symlink(root / "Users", root / "Users/alice/LoopBack", target_is_directory=True)
+    count = 0
+    for _, dirs, fs in os.walk(root):
+        count += len(dirs) + len(fs)
+    return count
+
+
+def cfg_for(tmp_path: Path) -> ScanConfig:
+    return ScanConfig(root=tmp_path / "drive", work_dir=tmp_path / "work",
+                      index_path=tmp_path / "Desktop" / "Pathfinder_Index.db", workers=4)
+
+
+@pytest.fixture
+def drive(tmp_path):
+    (tmp_path / "drive").mkdir()
+    return tmp_path / "drive", make_tree(tmp_path / "drive")
+
+
+def test_scan_counts_every_entry_once(tmp_path, drive):
+    root, expected = drive
+    cfg = cfg_for(tmp_path)
+    out = scanner.scan(cfg, log=lambda m: None)
+    con = sqlite3.connect(out)
+    total, distinct = con.execute("SELECT COUNT(*), COUNT(DISTINCT path) FROM entries").fetchone()
+    assert total == distinct == expected
+    assert not cfg.work_dir.exists(), "work dir and shards should delete themselves"
+
+
+def test_symlink_recorded_not_followed(tmp_path, drive):
+    root, _ = drive
+    con = query.open_index(scanner.scan(cfg_for(tmp_path), log=lambda m: None))
+    link = con.execute("SELECT is_link FROM entries WHERE name='LoopBack'").fetchone()
+    assert link["is_link"] == 1
+    assert con.execute("SELECT COUNT(*) FROM entries WHERE path LIKE '%LoopBack%LoopBack%'").fetchone()[0] == 0
+
+
+def test_rollups(tmp_path, drive):
+    root, _ = drive
+    con = query.open_index(scanner.scan(cfg_for(tmp_path), log=lambda m: None))
+    users = query.ls(con, str(root / "Users"))["folder"]
+    assert users["files_total"] == 3
+    assert users["size_total"] == 1000 + 5000 + 10
+    top = query.ls(con, str(root))["folder"]
+    assert top["files_total"] == 7
+
+
+def test_queries(tmp_path, drive):
+    root, _ = drive
+    con = query.open_index(scanner.scan(cfg_for(tmp_path), log=lambda m: None))
+    assert [r["path"] for r in query.find(con, "*.pdf")] == [str(root / "Users/alice/Documents/report.pdf")]
+    assert len(query.find(con, "set", kind="file")) == 1
+    assert query.big(con, top=1)[0]["path"].endswith("setup.exe")
+    stale = [r["path"] for r in query.stale(con, "1y")]
+    assert stale == [str(root / "Old")], "only the top-most stale folder is listed"
+    assert all("Old" not in r["path"] for r in query.recent(con, "7d"))
+    under = query.find(con, "*", under=str(root / "Projects"), kind="file")
+    assert len(under) == 2
+
+
+def test_resume_after_crash(tmp_path, drive, monkeypatch):
+    root, expected = drive
+    cfg = cfg_for(tmp_path)
+    real = walker.write_shard
+    calls = {"n": 0}
+
+    def flaky(unit, shard_dir, exclude=None):
+        calls["n"] += 1
+        if calls["n"] == 3:
+            raise RuntimeError("simulated crash")
+        return real(unit, shard_dir, exclude)
+
+    monkeypatch.setattr(scanner, "write_shard", flaky)
+    with pytest.raises(SystemExit):
+        scanner.scan(cfg, log=lambda m: None)
+    m = Manifest.load(cfg.work_dir / "manifest.json")
+    done_before = len(m.units(DONE))
+    assert done_before >= 1
+
+    monkeypatch.setattr(scanner, "write_shard", real)
+    walked = []
+    monkeypatch.setattr(scanner, "write_shard", lambda u, d, e=None: (walked.append(u), real(u, d, e))[1])
+    out = scanner.scan(cfg, log=lambda m: None)
+    assert len(walked) == 1, "only the failed unit is walked again"
+    con = sqlite3.connect(out)
+    assert con.execute("SELECT COUNT(*) FROM entries").fetchone()[0] == expected
+
+
+def test_resume_mid_merge(tmp_path, drive, monkeypatch):
+    """A crash during the hand-up must not lose or duplicate rows."""
+    root, expected = drive
+    cfg = cfg_for(tmp_path)
+    from native_index_pathfinder import db
+    real_merge = db.merge_shard
+    calls = {"n": 0}
+
+    def crashing(con, shard, batch=20000):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise KeyboardInterrupt
+        return real_merge(con, shard, batch)
+
+    monkeypatch.setattr(db, "merge_shard", crashing)
+    with pytest.raises(KeyboardInterrupt):
+        scanner.scan(cfg, log=lambda m: None)
+    assert len(Manifest.load(cfg.work_dir / "manifest.json").units(MERGED)) == 1
+    monkeypatch.setattr(db, "merge_shard", real_merge)
+    out = scanner.scan(cfg, log=lambda m: None)
+    con = sqlite3.connect(out)
+    total, distinct = con.execute("SELECT COUNT(*), COUNT(DISTINCT path) FROM entries").fetchone()
+    assert total == distinct == expected
+
+
+def test_notes_survive_rescan(tmp_path, drive):
+    root, _ = drive
+    cfg = cfg_for(tmp_path)
+    out = scanner.scan(cfg, log=lambda m: None)
+    con = query.open_index(out, readonly=False)
+    query.add_note(con, str(root / "Projects/app"), "scratch app from Claude, safe to delete", "Claude Code")
+    con.close()
+    out = scanner.scan(cfg, log=lambda m: None)
+    con = query.open_index(out)
+    n = query.notes(con)
+    assert len(n) == 1 and n[0]["author"] == "Claude Code"
+    assert query.ls(con, str(root / "Projects/app"))["notes"][0]["note"].startswith("scratch")
+
+
+def test_exclude(tmp_path, drive):
+    root, _ = drive
+    cfg = cfg_for(tmp_path)
+    cfg.exclude = [str(root / "Projects/app/node_modules")]
+    con = query.open_index(scanner.scan(cfg, log=lambda m: None))
+    assert query.find(con, "index.js") == []
+    # The excluded folder itself is still listed, just not walked into.
+    assert len(query.find(con, "node_modules", kind="dir")) == 1
+
+
+@pytest.mark.skipif(os.name != "nt" and os.geteuid() == 0, reason="root can read everything")
+def test_unreadable_folder_is_logged(tmp_path, drive):
+    root, _ = drive
+    locked = root / "Users/bob"
+    locked.chmod(0)
+    try:
+        con = query.open_index(scanner.scan(cfg_for(tmp_path), log=lambda m: None))
+        assert con.execute("SELECT COUNT(*) FROM skipped").fetchone()[0] >= 1
+    finally:
+        locked.chmod(0o755)
+
+
+def test_duration_parse():
+    assert query.parse_duration("7d") == 7 * 86400
+    assert query.parse_duration("6mo") == 180 * 86400
+    with pytest.raises(ValueError):
+        query.parse_duration("7 days")

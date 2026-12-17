@@ -1,0 +1,17 @@
+[project]
+name = "native-index-pathfinder"
+version = "0.1.0"
+description = "Resumable, parallel drive indexer with a queryable SQLite index for humans and AI."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+nip = "native_index_pathfinder.cli:main"
+pathfinder = "native_index_pathfinder.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["native_index_pathfinder"]
