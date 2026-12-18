@@ -14,17 +14,25 @@ from .query import human_size, human_time, info
 
 SEP = os.sep
 NOISE = {"node_modules", ".git", "venv", ".venv", "__pycache__", ".cache", "site-packages", ".tox",
-         ".mypy_cache", ".pytest_cache", ".gradle", ".next", "target"}
+         ".mypy_cache", ".pytest_cache", ".gradle", ".next", "target", "build", "dist"}
 PROJECT_MARKERS = {
     ".git": "git", "package.json": "node", "pyproject.toml": "python", "requirements.txt": "python",
     "setup.py": "python", "Cargo.toml": "rust", "go.mod": "go",
     "CLAUDE.md": "AI", "AGENTS.md": "AI", ".claude": "AI", ".cursor": "AI", ".codex": "AI",
 }
+# Top-level folders in a home that hold tools/SDKs, not the user's own projects.
+TOOL_HOME_DIRS = {"appdata", "go", "go-sdk", "scoop", "miniconda3", "anaconda3", "sdk"}
+# Name fragments of AI tools' own folders (config, state, caches, models).
+AI_KEYWORDS = ("claude", "anthropic", "codex", "openai", "chatgpt", "gemini", "grok", "copilot", "ollama",
+               "composio", "cursor", "lmstudio", "lm studio", "aider", "windsurf", "perplexity")
 SYSTEM_TOP = {"windows", "$recycle.bin", "system volume information", "recovery", "perflogs", "$windows.~ws",
               "$windows.~bt", "$sysreset", "config.msi", "msocache", "documents and settings", "boot"}
 PROGRAM_TOP = {"program files", "program files (x86)", "programdata"}
 HOME_PARENTS = {"users", "home"}
 NOT_PEOPLE = {"public", "default", "default user", "all users", "defaultapppool"}
+NOT_GAMES = {"launcher", "epic online services", "directxredist", "steamworks shared", "eosoverlay"}
+KEY_FOLDERS = {"desktop", "documents", "downloads", "projects", "source", "repos", "code", "dev", "workbench",
+               "github", "onedrive"}
 WEEK = 7 * 86400
 YEAR = 365 * 86400
 
@@ -39,8 +47,17 @@ def _range(p: str) -> tuple[str, str]:
     return prefix, prefix[:-1] + chr(ord(SEP) + 1)
 
 
+def _is_noise(name: str) -> bool:
+    n = name.lower()
+    return n in NOISE or n.endswith(".egg-info")
+
+
 def _has_noise(p: str) -> bool:
-    return any(part.lower() in NOISE for part in p.split(SEP))
+    return any(_is_noise(part) for part in p.split(SEP))
+
+
+def _under(path: str, folder: str) -> bool:
+    return path.lower().startswith(folder.lower().rstrip(SEP) + SEP)
 
 
 class _Ctx:
@@ -87,30 +104,40 @@ def _is_game_library(path: str) -> bool:
             or (parent == "gog galaxy" and name == "games"))
 
 
-def _game_libraries(ctx: _Ctx) -> list[str]:
-    """Folders whose children are individual games (Steam common, Epic Games, ...)."""
+def _games(ctx: _Ctx, homes) -> dict[str, list]:
+    """{library path: [game folder rows]}. Launchers, runtimes and AppData copies are left out."""
     rows = ctx.con.execute(
         "SELECT path FROM dirs WHERE path LIKE '%common' OR path LIKE '%Epic Games'"
         " OR path LIKE '%XboxGames' OR path LIKE '%Games'").fetchall()
-    return [r[0] for r in rows if _is_game_library(r[0])]
+    out = {}
+    for (lib,) in rows:
+        if not _is_game_library(lib) or any(_under(lib, h["path"]) for h in homes):
+            continue
+        games = [g for g in ctx.children(lib) if _base(g["path"]).lower() not in NOT_GAMES]
+        if games:
+            out[lib] = games
+    return out
 
 
 def _projects(ctx: _Ctx, home: str) -> list[dict]:
-    """Code/AI project roots in a home folder (outside AppData), outermost only."""
+    """Code/AI project roots below a home folder, outermost only.
+
+    The home folder itself is never a project (it holds tools' global config such as .claude),
+    and neither is anything inside hidden tool folders, AppData, SDKs or dependency folders.
+    """
     lo, hi = _range(home)
-    alo, ahi = _range(os.path.join(home, "AppData"))
     marks: dict[str, set] = {}
     markers = {k.lower(): v for k, v in PROJECT_MARKERS.items()}  # Windows names are case-insensitive
     q = ("SELECT parent, name FROM entries WHERE lower(name) IN (%s) AND path >= ? AND path < ?"
-         " AND NOT (path >= ? AND path < ?)") % ",".join("?" * len(markers))
-    for parent, name in ctx.con.execute(q, list(markers) + [lo, hi, alo, ahi]):
-        if _has_noise(parent):
+         % ",".join("?" * len(markers)))
+    for parent, name in ctx.con.execute(q, list(markers) + [lo, hi]):
+        rel = parent[len(home):].strip(SEP).split(SEP)
+        if not rel[0] or rel[0].startswith(".") or rel[0].lower() in TOOL_HOME_DIRS or _has_noise(parent):
             continue
         marks.setdefault(parent, set()).add(markers[name.lower()])
-    roots = sorted(marks, key=len)
     keep: dict[str, dict] = {}
-    for p in roots:
-        outer = next((k for k in keep if p.startswith(k + SEP)), None)
+    for p in sorted(marks, key=len):
+        outer = next((k for k in keep if _under(p, k)), None)
         if outer:
             keep[outer]["sub"] += 1
             continue
@@ -125,11 +152,41 @@ def _projects(ctx: _Ctx, home: str) -> list[dict]:
         for path, size in ctx.con.execute(
                 "SELECT path, size_total FROM dirs WHERE path >= ? AND path < ?", (plo, phi)):
             rel = path[len(p) + 1:].split(SEP)
-            if rel[-1].lower() in NOISE and not any(x.lower() in NOISE for x in rel[:-1]):
+            if _is_noise(rel[-1]) and not any(_is_noise(x) for x in rel[:-1]):
                 noise_size += size
         rec.update(size=d["size_total"], files=d["files_total"], mtime=d["latest_mtime"], noise=noise_size)
         out.append(rec)
     return sorted(out, key=lambda r: r["mtime"] or 0, reverse=True)
+
+
+def _ai_folders(ctx: _Ctx, homes) -> list:
+    """AI tools' own folders: dot-folders in homes and AppData entries named after AI tools."""
+    out = []
+    for h in homes:
+        places = [h["path"]] + [os.path.join(h["path"], "AppData", x) for x in ("Local", "Roaming", "LocalLow")]
+        places.append(os.path.join(h["path"], "AppData", "Local", "Programs"))
+        for place in places:
+            for d in ctx.children(place):
+                if any(k in _base(d["path"]).lower() for k in AI_KEYWORDS):
+                    out.append(d)
+    return sorted(out, key=lambda d: d["latest_mtime"] or 0, reverse=True)
+
+
+def _area(parent: str, home: str, project_roots: list[str]) -> str:
+    """Group a changed file's folder into a meaningful unit: its project, or two levels below home."""
+    for r in project_roots:
+        if parent.lower() == r.lower() or _under(parent, r):
+            return r
+    rel = parent[len(home):].strip(SEP).split(SEP)
+    if not rel[0]:
+        return home
+    if rel[0].startswith(".") or len(rel) == 1:
+        return os.path.join(home, rel[0])
+    return os.path.join(home, rel[0], rel[1])
+
+
+def _unreadable(ctx: _Ctx, path: str) -> bool:
+    return ctx.con.execute("SELECT 1 FROM skipped WHERE path = ? LIMIT 1", (path,)).fetchone() is not None
 
 
 def build_map(con, index_path: Path | None = None) -> str:
@@ -162,9 +219,10 @@ def build_map(con, index_path: Path | None = None) -> str:
     # Zones
     tops = ctx.top()
     homes = _homes(ctx)
-    libs = _game_libraries(ctx)
-    lib_rows = [ctx.dir(p) for p in libs]
-    games_size = sum(r["size_total"] for r in lib_rows if r)
+    games = _games(ctx, homes)
+    game_rows = [g for gs in games.values() for g in gs]
+    games_size = sum(g["size_total"] for g in game_rows)
+    games_in_programs = sum(g["size_total"] for g in game_rows if _in_programs(g["path"], root))
     zone = {"System": 0, "Programs": 0, "Users": 0, "Other": 0}
     for t in tops:
         n = _base(t["path"]).lower()
@@ -177,64 +235,93 @@ def build_map(con, index_path: Path | None = None) -> str:
     add("## Zones")
     add("| Zone | Size | What it is |")
     add("|---|---|---|")
-    add(f"| Your files | {human_size(zone['Users'] - appdata)} | user folders, projects (below) |")
+    add(f"| Your files | {human_size(zone['Users'] - appdata)} | user folders, projects, AI tool folders (below) |")
     add(f"| App data | {human_size(appdata)} | per-user app settings and caches (AppData) |")
-    add(f"| Games | {human_size(games_size)} | game libraries (inside Programs or elsewhere) |")
-    add(f"| Programs | {human_size(zone['Programs'] - sum(r['size_total'] for r in lib_rows if r and _in_programs(r['path'], root)))} "
-        f"| installed software, excluding games |")
-    add(f"| System | {human_size(zone['System'])} | Windows itself; leave alone |")
-    add(f"| Other | {human_size(zone['Other'] + loose[0])} | other top-level folders and files on {root} |")
+    add(f"| Games | {human_size(games_size)} | installed games |")
+    add(f"| Programs | {human_size(zone['Programs'] - games_in_programs)} | installed software, excluding games |")
+    add(f"| System | {human_size(zone['System'])} | Windows itself and the Recycle Bin; leave alone |")
+    add(f"| Other | {human_size(zone['Other'] + loose[0])} | other top-level folders, plus pagefile/hiberfil on {root} |")
     add("")
 
-    # Recent activity
+    projects_by_home = {h["path"]: ([] if _unreadable(ctx, h["path"]) else _projects(ctx, h["path"])) for h in homes}
+
+    # Recent activity, grouped into projects / folders two levels below home.
     cutoff = now - WEEK
-    add("## Recent activity (last 7 days, your files only)")
-    rows = []
+    add("## Recent activity (last 7 days, your files)")
+    areas: dict[str, list] = {}
     for h in homes:
+        roots = sorted((p["path"] for p in projects_by_home[h["path"]]), key=len, reverse=True)
         lo, hi = _range(h["path"])
         alo, ahi = _range(os.path.join(h["path"], "AppData"))
-        rows += con.execute(
-            "SELECT parent, COUNT(*) AS n, MAX(mtime) AS m FROM entries WHERE is_dir=0 AND mtime >= ?"
-            " AND path >= ? AND path < ? AND NOT (path >= ? AND path < ?) GROUP BY parent", (cutoff, lo, hi, alo, ahi)).fetchall()
-    rows = [r for r in rows if not _has_noise(r[0])]
-    rows.sort(key=lambda r: r[2], reverse=True)
-    for parent, n, m in rows[:15]:
-        add(f"- {parent}  {n} file{'s' if n != 1 else ''} · latest {time.strftime('%Y-%m-%d %H:%M', time.localtime(m))}")
-    if len(rows) > 15:
-        add(f"- …and {len(rows) - 15} more folders (`nip recent --since 7d`)")
-    if not rows:
+        for parent, n, m in con.execute(
+                "SELECT parent, COUNT(*), MAX(mtime) FROM entries WHERE is_dir=0 AND mtime >= ?"
+                " AND path >= ? AND path < ? AND NOT (path >= ? AND path < ?) GROUP BY parent",
+                (cutoff, lo, hi, alo, ahi)):
+            if _has_noise(parent[len(h["path"]):]):
+                continue
+            a = areas.setdefault(_area(parent, h["path"], roots), [0, 0])
+            a[0] += n
+            a[1] = max(a[1], m)
+    ranked = sorted(areas.items(), key=lambda kv: kv[1][1], reverse=True)
+    for path, (n, m) in ranked[:20]:
+        add(f"- {path}  {n:,} file{'s' if n != 1 else ''} · latest {time.strftime('%Y-%m-%d %H:%M', time.localtime(m))}")
+    if len(ranked) > 20:
+        add(f"- …and {len(ranked) - 20} more places (`nip recent --since 7d`)")
+    if not ranked:
         add("- (nothing)")
     add("")
+
+    # AI tools
+    ai = _ai_folders(ctx, homes)
+    if ai:
+        add("## AI tools on this PC (their own config, state and caches; most recently used first)")
+        add("\n".join(_capped(ai, 25, namer=lambda d: d["path"])))
+        add("")
 
     # Homes
     for h in homes:
         hp = h["path"]
         add(f"## Your files: {hp}")
+        if _unreadable(ctx, hp):
+            add("- (another account's folder: it could not be read by the account that ran the scan."
+                " Run `nip scan` from an administrator terminal to include it.)")
+            add("")
+            continue
         kids = [k for k in ctx.children(hp) if _base(k["path"]).lower() != "appdata"]
-        hl = con.execute("SELECT COUNT(*), COALESCE(SUM(size),0) FROM entries WHERE parent=? AND is_dir=0", (hp,)).fetchone()
-        for k in kids[:25]:
+        plain = [k for k in kids if not _base(k["path"]).startswith(".")]
+        dots = [k for k in kids if _base(k["path"]).startswith(".")]
+        own_size = max(sum(k["size_total"] for k in plain), 1)
+        for k in plain[:25]:
             add(_line(k))
             name = _base(k["path"]).lower()
-            if (name in {"desktop", "documents", "downloads"} or k["size_total"] >= 0.05 * max(h["size_total"], 1)) \
-                    and not _has_noise(k["path"]):
+            if (name in KEY_FOLDERS or k["size_total"] >= 0.02 * own_size) and not _has_noise(k["path"]) \
+                    and name not in TOOL_HOME_DIRS:
                 add("\n".join(_capped(ctx.children(k["path"]), 8, indent=1)) or "  - (no subfolders)")
-        if len(kids) > 25:
-            add(f"- …and {len(kids) - 25} more folders")
+        if len(plain) > 25:
+            rest = plain[25:]
+            add(f"- …and {len(rest)} more folders ({human_size(sum(r['size_total'] for r in rest))})")
+        hl = con.execute("SELECT COUNT(*), COALESCE(SUM(size),0) FROM entries WHERE parent=? AND is_dir=0",
+                         (hp,)).fetchone()
         if hl[0]:
             add(f"- ({hl[0]} loose files directly in {hp}, {human_size(hl[1])})")
+        if dots:
+            shown = ", ".join(f"{_base(d['path'])} {human_size(d['size_total'])}" for d in dots[:15])
+            more = f", and {len(dots) - 15} more" if len(dots) > 15 else ""
+            add(f"- Hidden tool/config folders ({human_size(sum(d['size_total'] for d in dots))}): {shown}{more}")
         add("")
 
-        projects = _projects(ctx, hp)
+        projects = projects_by_home[hp]
         if projects:
-            add(f"### Projects in {hp} ({len(projects)}, newest first)")
-            add("Detected from markers: git, package.json, pyproject.toml, CLAUDE.md/AGENTS.md/.claude (AI) etc.")
+            add(f"### Projects in {hp} ({len(projects)}, most recently changed first)")
+            add("Detected from markers: .git, package.json, pyproject.toml, Cargo.toml, go.mod; "
+                "[AI] = has CLAUDE.md / AGENTS.md / .claude / .cursor / .codex.")
             for p in projects[:40]:
                 kinds = ", ".join(sorted(p["kinds"]))
                 extra = f" · {human_size(p['noise'])} is dependencies/caches/.git" if p["noise"] else ""
                 sub = f" · +{p['sub']} sub-projects" if p["sub"] else ""
                 add(f"- {p['path']}  [{kinds}] {human_size(p['size'])}{extra}{sub} · changed {human_time(p['mtime'])}")
             if len(projects) > 40:
-                add(f"- …and {len(projects) - 40} older projects (`nip find .git --kind dir`)")
+                add(f"- …and {len(projects) - 40} older projects (`nip find .git --kind dir --under {hp}`)")
             add("")
 
     # Notes
@@ -248,13 +335,11 @@ def build_map(con, index_path: Path | None = None) -> str:
     add("")
 
     # Games
-    if lib_rows:
+    if games:
         add("## Games")
-        for lib in lib_rows:
-            if lib is None:
-                continue
-            add(f"{lib['path']}")
-            add("\n".join(_capped(ctx.children(lib["path"]), 30)))
+        for lib, rows in games.items():
+            add(lib)
+            add("\n".join(_capped(rows, 30)))
         add("")
 
     # App data
@@ -269,15 +354,16 @@ def build_map(con, index_path: Path | None = None) -> str:
             or "- (none)")
         add("")
 
-    # Programs: children of Program Files etc., minus any that hold a game library (e.g. Steam).
+    # Programs: children of Program Files etc., minus game libraries and folders holding them (e.g. Steam).
+    libs = list(games)
     prog = []
     for t in tops:
         if _base(t["path"]).lower() in PROGRAM_TOP:
             prog += [c for c in ctx.children(t["path"])
-                     if not any(g.lower().startswith(c["path"].lower() + SEP) for g in libs)]
+                     if not any(g.lower() == c["path"].lower() or _under(g, c["path"]) for g in libs)]
     prog.sort(key=lambda r: r["size_total"], reverse=True)
     if prog:
-        add("## Programs (largest, game launchers excluded)")
+        add("## Programs (largest, games excluded)")
         add("\n".join(_capped(prog, 20, namer=lambda d: os.path.relpath(d["path"], root))))
         add("")
 
@@ -292,15 +378,44 @@ def build_map(con, index_path: Path | None = None) -> str:
         add(f"- ({loose[1]} files directly in {root}, {human_size(loose[0])}, e.g. pagefile/hiberfil)")
     add("")
 
-    # Cleanup hints
+    # Cleanup
     add("## Cleanup candidates")
+    add("Check with the user before deleting anything; the index is a snapshot from the scan date.")
+    quick = []
+    rb = ctx.dir(os.path.join(root, "$Recycle.Bin"))
+    if rb and rb["size_total"] >= 100 * 2**20:
+        quick.append(f"- Recycle Bin: {human_size(rb['size_total'])} (empty it to free this)")
+    for h in homes:
+        for rel, what in ((os.path.join("AppData", "Local", "Temp"), "temp files; safe to clear what isn't in use"),
+                          ("Downloads", "downloads; review")):
+            d = ctx.dir(os.path.join(h["path"], rel))
+            if d and d["size_total"] >= 500 * 2**20:
+                quick.append(f"- {d['path']}: {human_size(d['size_total'])} ({what})")
+    if quick:
+        add("Quick wins:")
+        L.extend(quick)
     stale_rows = con.execute(
         "SELECT d.* FROM dirs d LEFT JOIN dirs p ON p.path = d.parent WHERE d.files_total > 0 AND d.depth > 1"
-        " AND d.latest_mtime < ? AND (p.path IS NULL OR p.latest_mtime >= ?) ORDER BY d.size_total DESC LIMIT 60",
+        " AND d.latest_mtime < ? AND (p.path IS NULL OR p.latest_mtime >= ?) ORDER BY d.size_total DESC LIMIT 300",
         (now - YEAR, now - YEAR)).fetchall()
-    stale_rows = [r for r in stale_rows if _base(r["path"]).lower() not in NOISE and not _is_system(r["path"], root)]
-    add("Untouched for over a year, biggest first:")
-    add("\n".join(_capped(stale_rows, 12, namer=lambda d: d["path"])) or "- (none)")
+    stale_rows = [r for r in stale_rows if not _is_noise(_base(r["path"])) and not _is_system(r["path"], root)]
+    stale_games: dict[str, list] = {}
+    other = []
+    for r in stale_rows:
+        game = next((g for g in game_rows if r["path"].lower() == g["path"].lower() or _under(r["path"], g["path"])),
+                    None)
+        if game is not None:
+            sg = stale_games.setdefault(game["path"], [game, 0, r["latest_mtime"]])
+            sg[1] += r["size_total"]
+            sg[2] = max(sg[2], r["latest_mtime"])
+        else:
+            other.append(r)
+    if stale_games:
+        add("Games whose data hasn't changed in over a year (likely not played or updated):")
+        for g, size, m in sorted(stale_games.values(), key=lambda x: x[1], reverse=True)[:12]:
+            add(f"- {_base(g['path'])}: {human_size(size)} of {human_size(g['size_total'])} untouched since {human_time(m)}")
+    add("Other folders untouched for over a year, biggest first:")
+    add("\n".join(_capped(other, 12, namer=lambda d: d["path"])) or "- (none)")
     add("")
     skipped = con.execute("SELECT COUNT(*) FROM skipped").fetchone()[0]
     if skipped:

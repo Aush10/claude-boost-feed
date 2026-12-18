@@ -218,6 +218,19 @@ def make_windows_like(root: Path) -> None:
         "Users/Austin/AppData/Local/Google/Chrome/cache.bin": 6000,
         "Users/Public/x.txt": 1,
         "pagefile.sys": 8000,
+        # Regressions from a real drive:
+        "Users/Austin/.claude/settings.json": 10,          # home is not a project
+        "Users/Austin/CLAUDE.md": 10,
+        "Users/Austin/.vscode/extensions/ext/package.json": 10,  # tool folders are not projects
+        "Users/Austin/.codex/sessions/s.jsonl": 500,          # AI tool folder
+        "Users/Austin/AppData/Local/Claude-Data/x": 300,
+        "Users/Austin/PROJECTS/site/package.json": 10,
+        "Users/Austin/PROJECTS/site/build/lib/out.js": 10,
+        "Users/Austin/AppData/Local/Temp/big.tmp": 2000,
+        "Users/Austin/AppData/Local/Epic Games/EOSOverlay/o.dll": 10,
+        "Program Files (x86)/Epic Games/Launcher/l.exe": 300,
+        "Program Files/Epic Games/DeathStranding/ds.pak": 5000,
+        "$Recycle.Bin/S-1-5/deleted.bin": 3000,
     }
     for rel, n in files.items():
         p = root / rel
@@ -228,20 +241,44 @@ def make_windows_like(root: Path) -> None:
         os.utime(p, (old, old))
 
 
-def test_ai_map(tmp_path):
+def test_ai_map(tmp_path, monkeypatch):
+    from native_index_pathfinder import mapgen
+    monkeypatch.setattr(mapgen, "YEAR", 365 * 86400)
     root = tmp_path / "drive"
     make_windows_like(root)
     cfg = cfg_for(tmp_path)
     out = scanner.scan(cfg, log=lambda m: None)
+    con = query.open_index(out)
     text = (out.parent / "PATHFINDER_MAP.md").read_text(encoding="utf-8")
+    sep = os.sep
+    home = str(root / "Users" / "Austin")
+    projects = text.split("### Projects")[1].split("\n## ")[0]
+    # The home folder (which has .claude and CLAUDE.md) is not a project; tool folders aren't either.
+    assert f"- {home}  [" not in projects and ".vscode" not in projects
+    assert f"PROJECTS{sep}site  [node]" in projects
+    # Recent activity is grouped by project, not by every subfolder.
+    recent = text.split("## Recent activity")[1].split("\n## ")[0]
+    assert f"site{sep}build" not in recent and f"PROJECTS{sep}site  " in recent
+    # AI tools get their own section.
+    ai = text.split("## AI tools")[1].split("\n## ")[0]
+    assert ".codex" in ai and "Claude-Data" in ai
+    # Hidden folders are summarised on one line, not listed as user folders.
+    assert "Hidden tool/config folders" in text and f"- .vscode{sep}" not in text
+    # Epic: launcher and AppData are not games; the Epic game is a game, not a program.
+    games = text.split("## Games")[1].split("\n## ")[0]
+    assert "DeathStranding" in games and "Launcher" not in games and "EOSOverlay" not in games
+    progs = text.split("## Programs")[1].split("\n## ")[0]
+    assert f"Program Files{sep}Epic Games" not in progs.replace(f"Program Files (x86){sep}Epic Games", "")
+    # Quick wins and stale games.
+    cleanup = text.split("## Cleanup candidates")[1]
+    assert "Recycle Bin" not in cleanup or "Recycle Bin:" in cleanup
+    assert "Darktide:" in cleanup
     assert "## How to use this map (for AI)" in text
     assert "nip note" in text
     # Games listed one per game; Steam not repeated in Programs.
-    assert "Fallout76" in text and "Darktide" in text
-    programs = text.split("## Programs")[1].split("##")[0]
-    assert "Mozilla Firefox" in programs and "Steam" not in programs
+    assert "Fallout76" in games and "Darktide" in games
+    assert "Mozilla Firefox" in progs and "Steam" not in progs
     # Projects detected, nested sub-project folded in, AI marker and dependency size reported.
-    projects = text.split("### Projects")[1].split("##")[0]
     assert "[node]" in projects and "+1 sub-projects" in projects and "dependencies/caches/.git" in projects
     assert "[AI, git]" in projects
     assert "helper  [AI]" in projects
@@ -249,9 +286,8 @@ def test_ai_map(tmp_path):
     # AppData summarised separately; Public is not treated as a person.
     assert "Local" + os.sep + "Google" in text
     assert "Your files: " + str(root / "Users" / "Public") not in text
-    # Stale game shows up as a cleanup candidate.
-    assert "Darktide" in text.split("## Cleanup candidates")[1]
     assert len(text.split()) < 5000
+    con.close()
 
 
 def test_info_shows_location_and_tables(tmp_path, drive, capsys):
