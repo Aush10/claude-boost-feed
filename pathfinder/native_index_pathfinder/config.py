@@ -9,6 +9,7 @@ from pathlib import Path
 IS_WINDOWS = sys.platform == "win32"
 APP_DIR_NAME = "NativeIndexPathfinder"
 INDEX_FILE_NAME = "Pathfinder_Index.db"
+MAP_FILE_NAME = "PATHFINDER_MAP.md"
 
 # Top-level folders big enough to split one level deeper into separate work units.
 SPLIT_DEEPER = {
@@ -24,27 +25,44 @@ def default_root() -> Path:
     return Path("/")
 
 
-def default_work_dir() -> Path:
-    """Where shards and the manifest live while a scan runs (user-writable)."""
+def app_dir() -> Path:
+    """Local, user-writable, never synced by OneDrive."""
     if IS_WINDOWS:
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        return Path(base) / APP_DIR_NAME / "work"
-    base = os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local" / "state")
-    return Path(base) / APP_DIR_NAME / "work"
+    else:
+        base = os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local" / "state")
+    return Path(base) / APP_DIR_NAME
 
 
-def default_index_path() -> Path:
-    """The single index file, written to the Desktop."""
-    override = os.environ.get("PATHFINDER_INDEX")
-    if override:
-        return Path(override)
+def default_work_dir() -> Path:
+    """Where shards and the manifest live while a scan runs."""
+    return app_dir() / "work"
+
+
+def desktop_dir() -> Path:
     desktop = Path.home() / "Desktop"
     if IS_WINDOWS:
-        # Honour OneDrive-redirected Desktops when present.
         onedrive = os.environ.get("OneDrive")
         if onedrive and (Path(onedrive) / "Desktop").is_dir():
             desktop = Path(onedrive) / "Desktop"
-    return desktop / INDEX_FILE_NAME
+    return desktop
+
+
+def default_index_path() -> Path:
+    """The index database. Kept out of the Desktop: it is large and OneDrive would sync it."""
+    override = os.environ.get("PATHFINDER_INDEX")
+    return Path(override) if override else app_dir() / INDEX_FILE_NAME
+
+
+def legacy_index_path() -> Path:
+    """Where versions before 0.2 put the index."""
+    return desktop_dir() / INDEX_FILE_NAME
+
+
+def default_map_path() -> Path:
+    """The small, readable AI map goes on the Desktop where people and AIs can find it."""
+    override = os.environ.get("PATHFINDER_MAP")
+    return Path(override) if override else desktop_dir() / MAP_FILE_NAME
 
 
 @dataclass

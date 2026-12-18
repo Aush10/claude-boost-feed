@@ -1,6 +1,6 @@
 [project]
 name = "native-index-pathfinder"
-version = "0.1.0"
+version = "0.2.0"
 description = "Resumable, parallel drive indexer with a queryable SQLite index for humans and AI."
 requires-python = ">=3.10"
 dependencies = []

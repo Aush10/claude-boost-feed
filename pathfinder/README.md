@@ -1,11 +1,12 @@
 # Native Index Pathfinder (`nip`)
 
-Indexes a whole drive into **one file on your Desktop** so you, and any AI, can find
-what's on the PC without walking the disk again.
+Indexes a whole drive into **one index file** so you, and any AI, can find what's on the PC
+without walking the disk again. A short, readable **map goes on your Desktop**.
 
-- **Reads anywhere, writes only at user level:** shards go to
-  `%LOCALAPPDATA%\NativeIndexPathfinder\work\` and the index goes to
-  `Desktop\Pathfinder_Index.db`. Nothing is ever written to `C:\`.
+- **Reads anywhere, writes only at user level:** the index and scan work files live in
+  `%LOCALAPPDATA%\NativeIndexPathfinder\` (local, not synced: the index is about 1.5–2 GB for a
+  full drive), and the map goes to `Desktop\PATHFINDER_MAP.md`. Nothing is ever written to `C:\`.
+  Versions before 0.2 put the index on the Desktop; `nip` moves it automatically.
 - **Small parallel walks:** the drive is split into work units (`C:\Windows\*`,
   `C:\Users\*`, `C:\Program Files\*` and so on are split one level deeper), and several
   walkers run at once.

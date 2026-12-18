@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from . import __version__, query
-from .config import ScanConfig, default_index_path, default_root, default_work_dir
+from .config import ScanConfig, default_index_path, default_root, default_work_dir, legacy_index_path
 from .query import human_size, human_time
 
 
@@ -114,10 +114,30 @@ def cmd_info(a, con) -> None:
     print("  tables:     " + ", ".join(f"{t} {n:,}" for t, n in res["tables"].items()))
 
 
+def migrate_legacy_index(log=print) -> None:
+    """Move an index left on the (often OneDrive-synced) Desktop by earlier versions."""
+    if os.environ.get("PATHFINDER_INDEX"):
+        return
+    new, old = default_index_path(), legacy_index_path()
+    if new.exists() or not old.exists():
+        return
+    new.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        os.replace(old, new)
+    except OSError:
+        import shutil
+        try:
+            shutil.move(str(old), str(new))
+        except OSError as e:
+            log(f"nip: could not move the index off the Desktop ({e}); using it where it is.")
+            return
+    log(f"nip: moved the index from {old} to {new} (large file, kept out of OneDrive).")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="nip", description="Native Index Pathfinder: index a drive, then ask it questions.")
     p.add_argument("--version", action="version", version=f"nip {__version__}")
-    p.add_argument("--index", help="index file (default: Desktop\\Pathfinder_Index.db)")
+    p.add_argument("--index", help="index file (default: %%LOCALAPPDATA%%\\NativeIndexPathfinder\\Pathfinder_Index.db)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("scan", help="walk the drive and build the index (resumes if interrupted)")
@@ -170,7 +190,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     q("info", "index summary")
 
-    s = sub.add_parser("map", help="rebuild the AI map (PATHFINDER_MAP.md next to the index)")
+    s = sub.add_parser("map", help="rebuild the AI map (Desktop\\PATHFINDER_MAP.md)")
     s.add_argument("--out", help="where to write it")
     s.add_argument("--print", action="store_true", help="print to the screen instead")
     return p
@@ -178,6 +198,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     a = build_parser().parse_args(argv)
+    if not a.index:
+        migrate_legacy_index(lambda m: print(m, file=sys.stderr))
     if a.cmd == "scan":
         return cmd_scan(a)
     index = Path(a.index) if a.index else default_index_path()

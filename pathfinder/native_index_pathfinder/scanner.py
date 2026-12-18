@@ -23,8 +23,9 @@ def _same_root(a: str, b: str) -> bool:
 
 def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
     root = os.path.abspath(str(cfg.root))
-    exclude = {_norm(os.path.abspath(p)) for p in cfg.exclude}
     work = Path(cfg.work_dir)
+    # Never index our own scratch files.
+    exclude = {_norm(os.path.abspath(p)) for p in list(cfg.exclude) + [str(work)]}
     shards = work / "shards"
     manifest_path = work / "manifest.json"
     building = work / "building.db"
@@ -108,7 +109,11 @@ def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
 
 
 def map_path(index: Path) -> Path:
-    return Path(index).with_name("PATHFINDER_MAP.md")
+    """The default index's map goes on the Desktop; any other index keeps its map beside it."""
+    from .config import MAP_FILE_NAME, default_index_path, default_map_path
+    if Path(index) == default_index_path():
+        return default_map_path()
+    return Path(index).with_name(MAP_FILE_NAME)
 
 
 def _install(src: Path, target: Path, log: Log) -> Path:

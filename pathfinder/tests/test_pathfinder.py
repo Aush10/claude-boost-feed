@@ -261,3 +261,35 @@ def test_info_shows_location_and_tables(tmp_path, drive, capsys):
     text = capsys.readouterr().out
     assert f"index file: {out}" in text and "PATHFINDER_MAP.md" in text
     assert "entries " in text and "dirs " in text and "notes 0" in text
+
+
+def test_default_index_kept_off_desktop_and_legacy_moved(tmp_path, monkeypatch, capsys):
+    from native_index_pathfinder import cli, config
+    home = tmp_path / "home"
+    (home / "Desktop").mkdir(parents=True)
+    monkeypatch.setattr(config.Path, "home", classmethod(lambda cls: home))
+    for var in ("PATHFINDER_INDEX", "PATHFINDER_MAP", "OneDrive"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "local"))
+    assert home / "Desktop" not in config.default_index_path().parents
+    assert config.default_map_path().parent == home / "Desktop"
+    assert scanner.map_path(config.default_index_path()) == config.default_map_path()
+
+    # An index left on the Desktop by an older version is moved, and still answers queries.
+    (tmp_path / "drive").mkdir()
+    make_tree(tmp_path / "drive")
+    legacy = config.legacy_index_path()
+    scanner.scan(ScanConfig(root=tmp_path / "drive", work_dir=tmp_path / "work", index_path=legacy),
+                 log=lambda m: None)
+    assert cli.main(["info"]) == 0
+    assert not legacy.exists() and config.default_index_path().exists()
+    assert "moved the index" in capsys.readouterr().err
+
+
+def test_scan_skips_its_own_work_dir(tmp_path):
+    root = tmp_path / "drive"
+    make_tree(root)
+    cfg = ScanConfig(root=root, work_dir=root / "Users" / "alice" / "work", index_path=tmp_path / "idx.db")
+    con = query.open_index(scanner.scan(cfg, log=lambda m: None))
+    assert query.find(con, "*.jsonl*") == [] and query.find(con, "manifest*") == []
