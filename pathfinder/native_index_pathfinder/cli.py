@@ -78,7 +78,7 @@ def cmd_recent(a, con) -> None:
 
 
 def cmd_big(a, con) -> None:
-    _print_rows(query.big(con, a.top, a.under, a.folders), a.json)
+    _print_rows(query.big(con, a.top, a.under, a.folders, a.all), a.json)
 
 
 def cmd_stale(a, con) -> None:
@@ -144,6 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--top", type=int, default=20)
     s.add_argument("--under")
     s.add_argument("--folders", action="store_true")
+    s.add_argument("--all", action="store_true", help="with --folders: also show pass-through parent folders")
 
     s = q("stale", "folders untouched for a long time, biggest first")
     s.add_argument("--older", default="1y")

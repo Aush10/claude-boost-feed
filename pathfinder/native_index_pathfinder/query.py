@@ -102,13 +102,18 @@ def recent(con, since: str = "7d", under: str | None = None, limit: int = 50) ->
         " ORDER BY mtime DESC LIMIT ?", [cutoff] + a + [limit])]
 
 
-def big(con, top: int = 20, under: str | None = None, folders: bool = False) -> list[dict]:
+def big(con, top: int = 20, under: str | None = None, folders: bool = False, all_levels: bool = False) -> list[dict]:
     frag, a = _under(under)
     if folders:
         own = " AND path != ?" if under else ""
+        # Hide pass-through folders (one subfolder holds 90%+ of the size), so a chain like
+        # Steam -> steamapps -> common is shown once, at the level where the space actually splits.
+        chain = "" if all_levels else (
+            " AND NOT EXISTS (SELECT 1 FROM dirs c WHERE c.parent = dirs.path"
+            " AND c.size_total >= 0.9 * dirs.size_total)")
         return [dict(r) for r in con.execute(
             "SELECT path, size_total AS size, files_total, latest_mtime AS mtime FROM dirs WHERE depth > 0" + frag +
-            own + " ORDER BY size_total DESC LIMIT ?", a + a[:1] + [top])]
+            own + chain + " ORDER BY size_total DESC, depth LIMIT ?", a + a[:1] + [top])]
     return [dict(r) for r in con.execute(
         "SELECT path, size, mtime FROM entries WHERE is_dir=0" + frag + " ORDER BY size DESC LIMIT ?", a + [top])]
 

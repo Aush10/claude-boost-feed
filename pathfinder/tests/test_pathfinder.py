@@ -182,3 +182,18 @@ def test_duration_parse():
     assert query.parse_duration("6mo") == 180 * 86400
     with pytest.raises(ValueError):
         query.parse_duration("7 days")
+
+
+def test_big_folders_collapses_chains(tmp_path):
+    root = tmp_path / "drive"
+    for rel, n in {"Steam/steamapps/common/GameA/data.pak": 9000, "Steam/steamapps/common/GameB/data.pak": 8000,
+                   "VMs/disk.vdi": 7000, "Small/a.txt": 10}.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"x" * n)
+    con = query.open_index(scanner.scan(cfg_for(tmp_path), log=lambda m: None))
+    paths = [os.path.relpath(r["path"], root) for r in query.big(con, top=4, folders=True)]
+    assert paths == [os.path.join("Steam", "steamapps", "common"), os.path.join("Steam", "steamapps", "common", "GameA"),
+                     os.path.join("Steam", "steamapps", "common", "GameB"), "VMs"]
+    full = [os.path.relpath(r["path"], root) for r in query.big(con, top=3, folders=True, all_levels=True)]
+    assert full == ["Steam", os.path.join("Steam", "steamapps"), os.path.join("Steam", "steamapps", "common")]
