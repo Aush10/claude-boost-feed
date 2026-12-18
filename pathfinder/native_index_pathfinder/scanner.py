@@ -94,7 +94,21 @@ def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
     final = _install(building, Path(cfg.index_path), log)
     shutil.rmtree(work, ignore_errors=True)
     log(f"Index written to {final}")
+    try:
+        from .mapgen import write_map
+        from .query import open_index
+        con = open_index(final)
+        try:
+            log(f"AI map written to {write_map(con, map_path(final), final)}")
+        finally:
+            con.close()
+    except Exception as e:  # the index is the main product; a map failure must not lose it
+        log(f"Could not write the AI map ({type(e).__name__}: {e}); run `nip map` to retry.")
     return final
+
+
+def map_path(index: Path) -> Path:
+    return Path(index).with_name("PATHFINDER_MAP.md")
 
 
 def _install(src: Path, target: Path, log: Log) -> Path:

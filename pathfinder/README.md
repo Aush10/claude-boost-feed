@@ -46,6 +46,22 @@ nip notes --under C:\Users\Austin
 Add `--json` to any query for machine-readable output. `--index PATH` points at a
 different index file. `pathfinder` works as a longer alias for `nip`.
 
+## AI map and skill
+
+Every scan also writes **`Desktop\PATHFINDER_MAP.md`**: a summary of a few thousand words that an AI can
+read in one go. It covers zones, your user folders, detected projects (git, node, python, AI markers),
+the last 7 days of activity, notes, games, app data, programs and cleanup candidates. Rebuild it any
+time with `nip map` (`nip map --print` shows it on screen).
+
+To teach Claude Code to use it, copy the skill into your skills folder:
+
+```
+xcopy /E /I skill\pathfinder %USERPROFILE%\.claude\skills\pathfinder
+```
+
+The skill tells an AI to read the map first, use small `nip` queries for detail, never walk the
+disk, and leave a `nip note` after creating files.
+
 ## Index layout (SQLite)
 
 | Table | Contents |
@@ -66,7 +82,7 @@ way it only writes to your own user folders.
 
 1. ~~Engine: parallel walk, shards, resume, merge into SQLite~~
 2. ~~`nip` command line~~
-3. AI map (`PATHFINDER_MAP.md`): short folder-level summary with zones and collapsed noise
-4. Guide skill for AIs, then an MCP server
+3. ~~AI map (`PATHFINDER_MAP.md`)~~
+4. ~~Guide skill for AIs~~, then an MCP server
 5. Windows app: Overview, Browse, Cleanup, Notes, Settings
 6. Detecting AI-made files ("unclaimed" view) and nightly incremental refresh

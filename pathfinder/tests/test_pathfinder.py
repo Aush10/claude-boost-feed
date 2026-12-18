@@ -197,3 +197,56 @@ def test_big_folders_collapses_chains(tmp_path):
                      os.path.join("Steam", "steamapps", "common", "GameB"), "VMs"]
     full = [os.path.relpath(r["path"], root) for r in query.big(con, top=3, folders=True, all_levels=True)]
     assert full == ["Steam", os.path.join("Steam", "steamapps"), os.path.join("Steam", "steamapps", "common")]
+
+
+def make_windows_like(root: Path) -> None:
+    now = time.time()
+    files = {
+        "Windows/System32/kernel32.dll": 3000,
+        "Program Files/Mozilla Firefox/firefox.exe": 2000,
+        "Program Files (x86)/Steam/steam.exe": 100,
+        "Program Files (x86)/Steam/steamapps/common/Fallout76/Data/a.ba2": 9000,
+        "Program Files (x86)/Steam/steamapps/common/Darktide/bundle/b": 7000,
+        "Users/Austin/Documents/resume.docx": 50,
+        "Users/Austin/Desktop/notes.txt": 5,
+        "Users/Austin/workbench/bot/package.json": 10,
+        "Users/Austin/workbench/bot/node_modules/x/index.js": 4000,
+        "Users/Austin/workbench/bot/examples/demo/package.json": 10,
+        "Users/Austin/workbench/agent/CLAUDE.md": 10,
+        "Users/Austin/workbench/agent/.git/HEAD": 10,
+        "Users/Austin/AppData/Local/Google/Chrome/cache.bin": 6000,
+        "Users/Public/x.txt": 1,
+        "pagefile.sys": 8000,
+    }
+    for rel, n in files.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"x" * n)
+    old = now - 2 * 365 * 86400
+    for p in (root / "Program Files (x86)/Steam/steamapps/common/Darktide").rglob("*"):
+        os.utime(p, (old, old))
+
+
+def test_ai_map(tmp_path):
+    root = tmp_path / "drive"
+    make_windows_like(root)
+    cfg = cfg_for(tmp_path)
+    out = scanner.scan(cfg, log=lambda m: None)
+    text = (out.parent / "PATHFINDER_MAP.md").read_text(encoding="utf-8")
+    assert "## How to use this map (for AI)" in text
+    assert "nip note" in text
+    # Games listed one per game; Steam not repeated in Programs.
+    assert "Fallout76" in text and "Darktide" in text
+    programs = text.split("## Programs")[1].split("##")[0]
+    assert "Mozilla Firefox" in programs and "Steam" not in programs
+    # Projects detected, nested sub-project folded in, AI marker and dependency size reported.
+    projects = text.split("### Projects")[1].split("##")[0]
+    assert "[node]" in projects and "+1 sub-projects" in projects and "dependencies/caches/.git" in projects
+    assert "[AI, git]" in projects
+    assert "demo" not in projects
+    # AppData summarised separately; Public is not treated as a person.
+    assert "Local" + os.sep + "Google" in text
+    assert "Your files: " + str(root / "Users" / "Public") not in text
+    # Stale game shows up as a cleanup candidate.
+    assert "Darktide" in text.split("## Cleanup candidates")[1]
+    assert len(text.split()) < 5000

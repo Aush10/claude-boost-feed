@@ -161,6 +161,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--limit", type=int, default=100)
 
     q("info", "index summary")
+
+    s = sub.add_parser("map", help="rebuild the AI map (PATHFINDER_MAP.md next to the index)")
+    s.add_argument("--out", help="where to write it")
+    s.add_argument("--print", action="store_true", help="print to the screen instead")
     return p
 
 
@@ -176,6 +180,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Noted {os.path.normpath(a.path)}")
             return 0
         con = query.open_index(index)
+        if a.cmd == "map":
+            from .mapgen import build_map, write_map
+            from .scanner import map_path
+            if a.print:
+                sys.stdout.reconfigure(encoding="utf-8")
+                print(build_map(con, index), end="")
+            else:
+                print(f"Map written to {write_map(con, Path(a.out) if a.out else map_path(index), index)}")
+            return 0
         {"find": cmd_find, "ls": cmd_ls, "recent": cmd_recent, "big": cmd_big,
          "stale": cmd_stale, "notes": cmd_notes, "info": cmd_info}[a.cmd](a, con)
         return 0
