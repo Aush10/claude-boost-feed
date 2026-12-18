@@ -100,12 +100,13 @@ def _projects(ctx: _Ctx, home: str) -> list[dict]:
     lo, hi = _range(home)
     alo, ahi = _range(os.path.join(home, "AppData"))
     marks: dict[str, set] = {}
-    q = ("SELECT parent, name FROM entries WHERE name IN (%s) AND path >= ? AND path < ?"
-         " AND NOT (path >= ? AND path < ?)") % ",".join("?" * len(PROJECT_MARKERS))
-    for parent, name in ctx.con.execute(q, list(PROJECT_MARKERS) + [lo, hi, alo, ahi]):
+    markers = {k.lower(): v for k, v in PROJECT_MARKERS.items()}  # Windows names are case-insensitive
+    q = ("SELECT parent, name FROM entries WHERE lower(name) IN (%s) AND path >= ? AND path < ?"
+         " AND NOT (path >= ? AND path < ?)") % ",".join("?" * len(markers))
+    for parent, name in ctx.con.execute(q, list(markers) + [lo, hi, alo, ahi]):
         if _has_noise(parent):
             continue
-        marks.setdefault(parent, set()).add(PROJECT_MARKERS[name])
+        marks.setdefault(parent, set()).add(markers[name.lower()])
     roots = sorted(marks, key=len)
     keep: dict[str, dict] = {}
     for p in roots:

@@ -149,4 +149,6 @@ def notes(con, under: str | None = None, exact: bool = False, limit: int = 100) 
 def info(con) -> dict:
     out = {r["key"]: json.loads(r["value"]) for r in con.execute("SELECT key, value FROM meta")}
     out["notes"] = con.execute("SELECT COUNT(*) FROM notes").fetchone()[0]
+    out["tables"] = {t: con.execute(f'SELECT COUNT(*) FROM "{t}"').fetchone()[0] for (t,) in
+                     con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall()}
     return out

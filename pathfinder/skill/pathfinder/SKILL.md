@@ -10,7 +10,8 @@ This PC has a full index of the C: drive built by Native Index Pathfinder (`nip`
 track. Ask the index instead.
 
 ## 1. Read the map first
-Read `%USERPROFILE%\Desktop\PATHFINDER_MAP.md` (or `OneDrive\Desktop`). It is a few thousand words:
+Run `nip info` to get the map's location (`map file:`), usually `Desktop\PATHFINDER_MAP.md` or
+`OneDrive\Desktop\PATHFINDER_MAP.md`, then read it. It is a few thousand words:
 zones, your user folders, detected projects, recent activity, notes, games, app data, cleanup candidates.
 Most questions are answered there. Check the "scanned" date; if it is old and the question is about
 recent changes, say so (the user can run `nip scan` to refresh; it resumes if interrupted).

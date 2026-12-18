@@ -98,12 +98,20 @@ def cmd_notes(a, con) -> None:
 
 def cmd_info(a, con) -> None:
     res = query.info(con)
+    from .scanner import map_path
+    res["index_file"] = str(a.index_file)
+    res["index_mb"] = round(a.index_file.stat().st_size / 1048576, 1)
+    mp = map_path(a.index_file)
+    res["map_file"] = str(mp) if mp.exists() else None
     if a.json:
         print(json.dumps(res, indent=1))
         return
     print(f"Index of {res.get('root')}  (scanned {human_time(res.get('scan_finished'))})")
     print(f"  {res.get('files', 0):,} files, {res.get('folders', 0):,} folders, {human_size(res.get('bytes'))}")
     print(f"  {res.get('skipped', 0):,} folders skipped (no access), {res.get('notes', 0)} notes")
+    print(f"  index file: {res['index_file']} ({res['index_mb']} MB)")
+    print(f"  map file:   {res['map_file'] or '(not built yet: run nip map)'}")
+    print("  tables:     " + ", ".join(f"{t} {n:,}" for t, n in res["tables"].items()))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -180,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Noted {os.path.normpath(a.path)}")
             return 0
         con = query.open_index(index)
+        a.index_file = index
         if a.cmd == "map":
             from .mapgen import build_map, write_map
             from .scanner import map_path
@@ -193,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
          "stale": cmd_stale, "notes": cmd_notes, "info": cmd_info}[a.cmd](a, con)
         return 0
     except (FileNotFoundError, LookupError, ValueError) as e:
-        print(f"nip: {e}", file=sys.stderr)
+        print(f"nip: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
 
 

@@ -213,6 +213,7 @@ def make_windows_like(root: Path) -> None:
         "Users/Austin/workbench/bot/node_modules/x/index.js": 4000,
         "Users/Austin/workbench/bot/examples/demo/package.json": 10,
         "Users/Austin/workbench/agent/CLAUDE.md": 10,
+        "Users/Austin/workbench/helper/claude.md": 10,  # lowercase: crashed `nip map` on Windows
         "Users/Austin/workbench/agent/.git/HEAD": 10,
         "Users/Austin/AppData/Local/Google/Chrome/cache.bin": 6000,
         "Users/Public/x.txt": 1,
@@ -243,6 +244,7 @@ def test_ai_map(tmp_path):
     projects = text.split("### Projects")[1].split("##")[0]
     assert "[node]" in projects and "+1 sub-projects" in projects and "dependencies/caches/.git" in projects
     assert "[AI, git]" in projects
+    assert "helper  [AI]" in projects
     assert "demo" not in projects
     # AppData summarised separately; Public is not treated as a person.
     assert "Local" + os.sep + "Google" in text
@@ -250,3 +252,12 @@ def test_ai_map(tmp_path):
     # Stale game shows up as a cleanup candidate.
     assert "Darktide" in text.split("## Cleanup candidates")[1]
     assert len(text.split()) < 5000
+
+
+def test_info_shows_location_and_tables(tmp_path, drive, capsys):
+    from native_index_pathfinder.cli import main
+    out = scanner.scan(cfg_for(tmp_path), log=lambda m: None)
+    assert main(["--index", str(out), "info"]) == 0
+    text = capsys.readouterr().out
+    assert f"index file: {out}" in text and "PATHFINDER_MAP.md" in text
+    assert "entries " in text and "dirs " in text and "notes 0" in text
