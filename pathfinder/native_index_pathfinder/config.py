@@ -10,6 +10,8 @@ IS_WINDOWS = sys.platform == "win32"
 APP_DIR_NAME = "NativeIndexPathfinder"
 INDEX_FILE_NAME = "Pathfinder_Index.db"
 MAP_FILE_NAME = "PATHFINDER_MAP.md"
+FULL_MAP_FILE_NAME = "PATHFINDER_MAP_FULL.md"
+POINTER_FILE_NAME = "PATHFINDER.txt"
 
 # Top-level folders big enough to split one level deeper into separate work units.
 SPLIT_DEEPER = {
@@ -60,9 +62,21 @@ def legacy_index_path() -> Path:
 
 
 def default_map_path() -> Path:
-    """The small, readable AI map goes on the Desktop where people and AIs can find it."""
+    """The core map. Kept local (not on the OneDrive-synced Desktop): it lists folder names and sizes."""
     override = os.environ.get("PATHFINDER_MAP")
-    return Path(override) if override else desktop_dir() / MAP_FILE_NAME
+    return Path(override) if override else app_dir() / MAP_FILE_NAME
+
+
+def map_paths(index: Path) -> tuple[Path, Path]:
+    """(core map, full audit map) for an index. The default index uses the app folder; others sit beside it."""
+    index = Path(index)
+    core = default_map_path() if index == default_index_path() else index.with_name(MAP_FILE_NAME)
+    return core, core.with_name(FULL_MAP_FILE_NAME)
+
+
+def pointer_path() -> Path:
+    """A small Desktop note saying where the maps are. Holds no drive data."""
+    return desktop_dir() / POINTER_FILE_NAME
 
 
 @dataclass

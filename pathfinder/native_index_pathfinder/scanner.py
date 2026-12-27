@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import os
 import shutil
-import sqlite3
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -12,13 +11,30 @@ from typing import Callable
 from . import db
 from .config import ScanConfig
 from .manifest import DONE, FAILED, MERGED, PENDING, Manifest
-from .walker import Unit, _norm, plan_units, write_shard
+from .walker import _norm, plan_units, write_shard
 
 Log = Callable[[str], None]
 
+# The only things a scan ever puts in its work folder.
+_OWN = {"manifest.json", "manifest.tmp", "shards", "building.db", "building.db-wal", "building.db-shm",
+        "building.db-journal"}
 
-def _same_root(a: str, b: str) -> bool:
-    return _norm(a) == _norm(b)
+
+def _ours(work: Path) -> bool:
+    """True if the folder is empty or holds only scan files, so it is safe to delete."""
+    try:
+        return set(os.listdir(work)) <= _OWN
+    except FileNotFoundError:
+        return True
+
+
+def _clear_work(work: Path) -> None:
+    if work.exists():
+        if not _ours(work):
+            raise SystemExit(f"nip: refusing to clear {work}: it holds files that are not from a scan. "
+                             "Pick an empty folder for --work.")
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
 
 
 def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
@@ -31,13 +47,11 @@ def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
     building = work / "building.db"
 
     manifest = None if fresh else Manifest.load(manifest_path)
-    if manifest and not _same_root(manifest.root, root):
+    if manifest and not _norm(manifest.root) == _norm(root):
         log(f"Previous unfinished scan was for {manifest.root}; starting over.")
         manifest = None
     if manifest is None:
-        if work.exists():
-            shutil.rmtree(work)
-        work.mkdir(parents=True)
+        _clear_work(work)
         units = plan_units(root, exclude)
         manifest = Manifest.create(manifest_path, root, units)
         log(f"Planned {len(units)} work units under {root}")
@@ -76,44 +90,37 @@ def scan(cfg: ScanConfig, fresh: bool = False, log: Log = print) -> Path:
     # Phase 2: hand shards up into one database. Each shard is deleted right after its rows commit.
     con = db.connect(building, wal=True)
     try:
+        merger = db.Merger(con, root)
         for u in manifest.units(DONE):
             shard = shards / f"{u.id}.jsonl"
-            db.merge_shard(con, shard)
+            merger.merge_shard(shard)
             con.commit()
             manifest.set(u, MERGED)
             manifest.save()
             shard.unlink()
-        log("Building folder summaries and search indexes...")
-        db.finalize(con, root, started, len(manifest.data["units"]))
-        target = Path(cfg.index_path)
-        db.carry_notes(con, target)
+        log("Building folder summaries...")
+        db.finalize(con, root, started, len(manifest.data["units"]), merger.cleaned)
+        db.carry_notes(con, Path(cfg.index_path), log)
         con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         con.execute("PRAGMA journal_mode=DELETE")
+        log("Compacting the index...")
+        con.execute("VACUUM")
     finally:
         con.close()
 
     final = _install(building, Path(cfg.index_path), log)
-    shutil.rmtree(work, ignore_errors=True)
-    log(f"Index written to {final}")
+    if _ours(work):
+        shutil.rmtree(work, ignore_errors=True)
+    else:
+        log(f"Left {work} in place: it holds files that are not from a scan.")
+    log(f"Index written to {final} ({final.stat().st_size / 2**20:.0f} MB)")
     try:
-        from .mapgen import write_map
-        from .query import open_index
-        con = open_index(final)
-        try:
-            log(f"AI map written to {write_map(con, map_path(final), final)}")
-        finally:
-            con.close()
+        from .mapgen import publish_maps
+        for line in publish_maps(final):
+            log(line)
     except Exception as e:  # the index is the main product; a map failure must not lose it
-        log(f"Could not write the AI map ({type(e).__name__}: {e}); run `nip map` to retry.")
+        log(f"Could not write the map ({type(e).__name__}: {e}); run `nip map --write` to retry.")
     return final
-
-
-def map_path(index: Path) -> Path:
-    """The default index's map goes on the Desktop; any other index keeps its map beside it."""
-    from .config import MAP_FILE_NAME, default_index_path, default_map_path
-    if Path(index) == default_index_path():
-        return default_map_path()
-    return Path(index).with_name(MAP_FILE_NAME)
 
 
 def _install(src: Path, target: Path, log: Log) -> Path:

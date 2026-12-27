@@ -98,11 +98,12 @@ def cmd_notes(a, con) -> None:
 
 def cmd_info(a, con) -> None:
     res = query.info(con)
-    from .scanner import map_path
+    from .config import map_paths
     res["index_file"] = str(a.index_file)
     res["index_mb"] = round(a.index_file.stat().st_size / 1048576, 1)
-    mp = map_path(a.index_file)
-    res["map_file"] = str(mp) if mp.exists() else None
+    core, full = map_paths(a.index_file)
+    res["map_file"] = str(core) if core.exists() else None
+    res["full_map_file"] = str(full) if full.exists() else None
     if a.json:
         print(json.dumps(res, indent=1))
         return
@@ -111,6 +112,8 @@ def cmd_info(a, con) -> None:
     print(f"  {res.get('skipped', 0):,} folders skipped (no access), {res.get('notes', 0)} notes")
     print(f"  index file: {res['index_file']} ({res['index_mb']} MB)")
     print(f"  map file:   {res['map_file'] or '(not built yet: run nip map)'}")
+    if res["full_map_file"]:
+        print(f"  full map:   {res['full_map_file']}")
     print("  tables:     " + ", ".join(f"{t} {n:,}" for t, n in res["tables"].items()))
 
 
@@ -190,10 +193,58 @@ def build_parser() -> argparse.ArgumentParser:
 
     q("info", "index summary")
 
-    s = sub.add_parser("map", help="rebuild the AI map (Desktop\\PATHFINDER_MAP.md)")
-    s.add_argument("--out", help="where to write it")
-    s.add_argument("--print", action="store_true", help="print to the screen instead")
+    s = sub.add_parser("map", help="print the short map (AI agents: read this first)")
+    g = s.add_mutually_exclusive_group()
+    g.add_argument("--section", help="print one part in detail: " + ", ".join(_SECTION_NAMES))
+    g.add_argument("--all", action="store_true", help="print the whole audit map (large; for planning)")
+    g.add_argument("--write", action="store_true", help="rebuild the saved map files and say where they are")
+    s.add_argument("--out", help="with --write: also save the full audit map to this file")
+
+    s = sub.add_parser("skill", help="install the agent guide skill")
+    s.add_argument("action", choices=["install", "show"])
+    s.add_argument("--to", help="skills folder (default: ~/.claude/skills)")
     return p
+
+
+_SECTION_NAMES = ("zones", "recent", "ai", "home", "projects", "notes", "games", "appdata", "programs", "top",
+                  "cleanup")
+
+
+def skill_source() -> Path:
+    """The SKILL.md shipped inside the package."""
+    return Path(__file__).with_name("skill") / "SKILL.md"
+
+
+def cmd_skill(a) -> int:
+    src = skill_source()
+    if a.action == "show":
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(src.read_text(encoding="utf-8"), end="")
+        return 0
+    dest = Path(a.to).expanduser() if a.to else Path.home() / ".claude" / "skills"
+    target = dest / "pathfinder" / "SKILL.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"Installed the pathfinder skill to {target}")
+    return 0
+
+
+def cmd_map(a, index: Path) -> int:
+    from . import mapgen
+    if a.write:
+        for line in mapgen.publish_maps(index):
+            print(line)
+        if a.out:
+            con = query.open_index(index)
+            try:
+                Path(a.out).write_text(mapgen.build_full(con), encoding="utf-8")
+            finally:
+                con.close()
+            print(f"Full audit map also saved to {a.out}")
+        return 0
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(mapgen.read_map(index, a.section, a.all), end="")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -202,27 +253,27 @@ def main(argv: list[str] | None = None) -> int:
         migrate_legacy_index(lambda m: print(m, file=sys.stderr))
     if a.cmd == "scan":
         return cmd_scan(a)
+    if a.cmd == "skill":
+        return cmd_skill(a)
     index = Path(a.index) if a.index else default_index_path()
     try:
+        if a.cmd == "map":
+            return cmd_map(a, index)
         if a.cmd == "note":
+            if not index.exists():  # don't create an empty index by accident
+                raise FileNotFoundError(f"No index at {index}. Run `nip scan` first.")
             con = query.open_index(index, readonly=False)
             query.add_note(con, a.path, a.text, a.author)
             print(f"Noted {os.path.normpath(a.path)}")
             return 0
         con = query.open_index(index)
         a.index_file = index
-        if a.cmd == "map":
-            from .mapgen import build_map, write_map
-            from .scanner import map_path
-            if a.print:
-                sys.stdout.reconfigure(encoding="utf-8")
-                print(build_map(con, index), end="")
-            else:
-                print(f"Map written to {write_map(con, Path(a.out) if a.out else map_path(index), index)}")
-            return 0
         {"find": cmd_find, "ls": cmd_ls, "recent": cmd_recent, "big": cmd_big,
          "stale": cmd_stale, "notes": cmd_notes, "info": cmd_info}[a.cmd](a, con)
         return 0
+    except query.OldIndexError as e:
+        print(f"nip: {e}", file=sys.stderr)
+        return 1
     except (FileNotFoundError, LookupError, ValueError) as e:
         print(f"nip: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
